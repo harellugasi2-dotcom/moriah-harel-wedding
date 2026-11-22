@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wedding-20270214T180000Z@invitation
-DTSTAMP:20261122T133639Z
+DTSTAMP:20261122T141234Z
 DTSTART:20270214T180000Z
 DTEND:20270214T223000Z
 SUMMARY:החתונה של מוריה & הראל
 LOCATION:אולמי חצר המלכה\, אולם גן הארמון\, רחו
  ב אדום 2\, צומת כנות
 DESCRIPTION:חופה וקידושין בשעה 20:00 בדיוק – נא ל
- דייק\nhttps://moriah-harel-wedding.vercel.app/
+ דייק\nhttps://harellugasi2-dotcom.github.io/moriah-harel-wedding/
 GEO:31.80008;34.76136
 BEGIN:VALARM
 TRIGGER:-P1D

@@ -52,7 +52,7 @@ window.WEDDING_CONFIG = {
 
   /* ---------- כתובת האתר (אחרי העלייה לאוויר) ---------- */
   // נכנסת לתיאור האירוע ביומן. אחרי שינוי כאן או בתאריך/מקום: node tools/make-ics.js
-  siteUrl: "https://moriah-harel-wedding.vercel.app/",
+  siteUrl: "https://harellugasi2-dotcom.github.io/moriah-harel-wedding/",
 
   /* ---------- צד-שרת (Google Apps Script) ---------- */
   // הכתובת שמתקבלת אחרי פריסת google-apps-script.js כ-Web App.
