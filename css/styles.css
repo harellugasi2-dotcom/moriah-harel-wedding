@@ -1,0 +1,671 @@
+/* =====================================================================
+   שפה עיצובית — משתנים
+   ===================================================================== */
+:root {
+  --paper: #F7F3EB;          /* נייר כותנה שמנת-שנהב חם */
+  --paper-deep: #F2ECE0;
+  --silk: #F4EFE6;
+  --gold: #C8A962;
+  --gold-deep: #A88A45;
+  --gold-soft: rgba(200, 169, 98, .55);
+  --sage: #A5B5A3;
+  --ink: #232924;
+  --ink-soft: rgba(35, 41, 36, .68);
+
+  --font-names: 'David Libre', 'Frank Ruhl Libre', 'David', serif;
+  --font-display: 'Frank Ruhl Libre', 'David Libre', 'David', 'Times New Roman', serif;
+  --gold-ink: #9E7B32;
+  --font-body: 'Assistant', 'Arial Hebrew', 'Segoe UI', sans-serif;
+
+  --lx: .2;        /* מיקום אלומת האור (0 שמאל … 1 ימין), מתעדכן מ-JS */
+  --sh-x: 0px;     /* היסט הברקה לכיוון האור */
+  --bw: min(58vw, 250px);   /* רוחב קופסת הטבעת */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+/* הגלילה שייכת למסמך עצמו (html). ל-body אין overflow משלו, כדי שלא יהפוך לאזור גלילה פנימי שבולע את הגלגלת */
+html { -webkit-text-size-adjust: 100%; background: var(--paper); overflow-x: clip; overflow-y: auto; overscroll-behavior-y: none; }
+body {
+  /* דף נייר כותנה אחד ארוך ורציף, מתחילת האתר ועד סופו */
+  background-color: var(--paper);
+  background-image: url("../assets/img/paper-cotton.webp");
+  background-size: 640px 640px;
+  background-repeat: repeat;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+body.is-locked { overflow: hidden; height: 100svh; touch-action: none; }
+
+.paper-vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(130% 95% at 50% 40%, transparent 52%, rgba(160, 132, 88, .2) 100%);
+}
+
+/* =====================================================================
+   שכבות קבועות
+   ===================================================================== */
+.light-layer, .gyps-layer {
+  position: fixed; inset: 0; width: 100vw; height: 100lvh; pointer-events: none;
+}
+.light-layer { overflow: hidden; contain: strict; }
+.beam { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 50% 0; will-change: transform, opacity; opacity: 0; }
+.beam::before { content: ""; position: absolute; inset: 0; }
+.beam-main { top: -6lvh; width: min(84vw, 640px); height: 118lvh; filter: blur(18px); }
+.beam-main::before {
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 246, 218, .95), rgba(255, 249, 234, .5) 45%, rgba(255, 252, 245, 0) 100%);
+}
+.beam-split { width: 150px; height: 100px; filter: blur(9px); }
+.beam-split::before {
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 245, 214, .85), rgba(255, 248, 230, .6) 80%, rgba(255, 250, 238, 0) 100%);
+}
+.light-layer { z-index: 1; }
+.sparkle-layer { position: fixed; inset: 0; width: 100vw; height: 100lvh; pointer-events: none; z-index: 70; }
+.gyps-layer { z-index: 1; }
+
+/* במה בקואורדינטות המסמך: נגללת עם הדף (בלי ריצוד), גולשת מהצדדים נחתכת */
+.stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+@supports (overflow: clip) { .stage { overflow: clip; } }
+.ring3d { position: absolute; left: 0; top: 0; width: 560px; height: 560px; z-index: 2; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.has-3d .ring-float { display: none; }
+.ring-float {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  width: 200px; transform-origin: 50% 0; opacity: 0; will-change: transform, opacity;
+  perspective: 700px;
+}
+.ring-spin { position: relative; transform-style: preserve-3d; will-change: transform;
+  filter: drop-shadow(calc(var(--sh-x) * -4) 10px 12px rgba(90, 70, 30, .28)); }
+.ring-img { display: block; width: 100%; height: auto; }
+.glint {
+  position: absolute; left: 47%; top: 17%; width: 46%; aspect-ratio: 1; margin: -23% 0 0 -23%;
+  pointer-events: none; mix-blend-mode: screen; opacity: 0; will-change: transform, opacity;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,250,235,.25) 35%, transparent 60%),
+    linear-gradient(90deg, transparent, rgba(255,255,255,.95) 50%, transparent) center / 100% 2.5% no-repeat,
+    linear-gradient(0deg, transparent, rgba(255,255,255,.95) 50%, transparent) center / 2.5% 100% no-repeat;
+}
+.glint-2 { left: 36%; top: 22%; width: 26%; margin: -13% 0 0 -13%; }
+
+/* הברקה דינמית לפי האלומה — ממוסכת לצורת האובייקט */
+.sheen {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .85;
+  background: linear-gradient(105deg, transparent calc(var(--lx) * 100% - 26%), rgba(255, 250, 230, .95) calc(var(--lx) * 100%), transparent calc(var(--lx) * 100% + 26%));
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.sheen-ring   { -webkit-mask-image: url("../assets/img/ring.webp");       mask-image: url("../assets/img/ring.webp"); }
+.sheen-closed { -webkit-mask-image: url("../assets/img/box-closed.webp"); mask-image: url("../assets/img/box-closed.webp"); }
+.sheen-open   { -webkit-mask-image: url("../assets/img/box-open.webp");   mask-image: url("../assets/img/box-open.webp"); }
+
+/* כפתור השתקה */
+.mute-btn {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); left: calc(env(safe-area-inset-left, 0px) + 14px); z-index: 80;
+  width: 38px; height: 38px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 1px solid var(--gold-soft);
+  background: rgba(250, 246, 238, .6);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: grid; place-items: center;
+}
+.mute-btn svg { grid-area: 1/1; width: 18px; height: 18px; fill: none; stroke: var(--gold-deep); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.mute-btn .ico-off { display: none; }
+.mute-btn[aria-pressed="true"] .ico-on { display: none; }
+.mute-btn[aria-pressed="true"] .ico-off { display: block; }
+.mute-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* =====================================================================
+   פתיחה — מעטפה
+   ===================================================================== */
+.envelope {
+  position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: 60;
+  perspective: 1600px; cursor: pointer; outline: none;
+  background: #E9E0CF;
+}
+.flap-wrap { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform, opacity; }
+.flap-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flap-left   { transform-origin: 0% 50%;   filter: drop-shadow(3px 0 5px rgba(80, 62, 30, .16)); }
+.flap-right  { transform-origin: 100% 50%; filter: drop-shadow(-3px 0 5px rgba(80, 62, 30, .16)); }
+.flap-bottom { transform-origin: 50% 100%; filter: drop-shadow(0 -6px 10px rgba(80, 62, 30, .22)) drop-shadow(0 -1px 1px rgba(80, 62, 30, .18)); }
+.flap-top    { transform-origin: 50% 0%;   filter: drop-shadow(0 2px 3px rgba(80, 62, 30, .2)); }
+/* הצללה לפי זווית ובטנה פנימית (מוחלפות באטימות בלבד — חלק גם בטלפון) */
+.flap-shade, .flap-liner { position: absolute; inset: 0; opacity: 0; pointer-events: none; will-change: opacity; }
+.flap-shade { background: linear-gradient(180deg, rgba(62, 47, 23, .9), rgba(62, 47, 23, .55)); }
+.flap-liner {
+  background:
+    repeating-linear-gradient(45deg, rgba(176, 142, 70, .22) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, rgba(176, 142, 70, .22) 0 1px, transparent 1px 11px),
+    linear-gradient(160deg, #F4EAD3, #E6D6B2);
+}
+/* הצל הרך שהכנף העליונה מטילה על שאר המעטפה — נמוג כשהיא מתרוממת */
+.env-cast { position: absolute; inset: 0; filter: blur(14px); pointer-events: none; will-change: opacity; }
+.env-cast i { position: absolute; inset: 0; background: rgba(70, 52, 22, .34); }
+
+.seal {
+  position: absolute; left: 50%; top: 50%; z-index: 10;
+  width: clamp(112px, 30vw, 160px); aspect-ratio: 549 / 560;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 10px rgba(70, 50, 15, .3)) drop-shadow(0 1px 1px rgba(70, 50, 15, .35));
+}
+.seal-half { position: absolute; inset: 0; will-change: transform, opacity; }
+.seal-half img { width: 100%; height: 100%; display: block; }
+.seal-a { clip-path: polygon(0 0, 54% 0, 47% 22%, 56% 38%, 45% 55%, 55% 72%, 48% 100%, 0 100%); }
+.seal-b { clip-path: polygon(54% 0, 100% 0, 100% 100%, 48% 100%, 55% 72%, 45% 55%, 56% 38%, 47% 22%); }
+.seal.breathe { animation: sealBreathe 3.4s ease-in-out infinite; }
+@keyframes sealBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.03); }
+}
+.seal-hint {
+  position: absolute; left: 0; right: 0; margin: 0; z-index: 10; text-align: center;
+  font-size: 13px; letter-spacing: .08em; color: rgba(35, 41, 36, .6);
+  animation: hintFade 2.8s ease-in-out infinite;
+}
+@keyframes hintFade { 0%, 100% { opacity: .4; } 50% { opacity: .9; } }
+.crumb { position: absolute; z-index: 11; pointer-events: none; border-radius: 40% 60% 50% 45%;
+  background: radial-gradient(circle at 35% 30%, #E7CF8D, #B08A3E 60%, #7E6128); }
+
+/* =====================================================================
+   תוכן
+   ===================================================================== */
+/* Mobile-First: בטלפון רוחב מלא; במחשב עמודה אלגנטית במרכז דף הנייר */
+.page { position: relative; z-index: 4; overflow-x: hidden; }
+@supports (overflow: clip) { .page { overflow-x: clip; } }
+main { position: relative; z-index: 1; width: 100%; max-width: 540px; margin: 0 auto; }
+section { position: relative; }
+.wc {
+  position: absolute; pointer-events: none; user-select: none; z-index: -1;
+  mix-blend-mode: multiply; will-change: transform;
+}
+
+/* מסגרת תבליט דקה בפינות */
+.corner {
+  position: absolute; width: 74px; height: 74px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23fff' stroke-width='1.4' transform='translate(-.6 -.6)'%3E%3Cpath d='M6 74V14a8 8 0 0 1 8-8h60'/%3E%3Cpath d='M12 74V20a8 8 0 0 1 8-8h54'/%3E%3Cpath d='M20 20c6 0 9 3 9 8M20 20c0 6 3 9 8 9'/%3E%3Ccircle cx='31' cy='31' r='1.6'/%3E%3C/g%3E%3Cg stroke='%23B9A27A' stroke-opacity='.6' stroke-width='.9' transform='translate(.5 .5)'%3E%3Cpath d='M6 74V14a8 8 0 0 1 8-8h60'/%3E%3Cpath d='M12 74V20a8 8 0 0 1 8-8h54'/%3E%3Cpath d='M20 20c6 0 9 3 9 8M20 20c0 6 3 9 8 9'/%3E%3Ccircle cx='31' cy='31' r='1.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+.c-tl { top: calc(env(safe-area-inset-top, 0px) + 14px); left: 14px; }
+.c-tr { top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px; transform: scaleX(-1); }
+.c-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+.c-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+/* ---------- ההזמנה ---------- */
+.invite {
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 8svh) max(24px, env(safe-area-inset-right, 0px)) 4svh max(26px, env(safe-area-inset-left, 0px));
+}
+.bsd { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 38px); right: 54px; font-family: var(--font-display); font-size: 15px; color: var(--ink-soft); }
+.chuppah-top { display: block; width: min(62%, 250px); height: auto; margin: 0 auto 1.1rem; opacity: .45; mix-blend-mode: multiply; pointer-events: none; user-select: none; }
+
+.invite-text { text-align: center; max-width: 540px; position: relative; }
+.kicker { margin: 0 0 1.1em; font-size: 1.05rem; letter-spacing: .06em; color: var(--ink-soft); }
+.lead { margin: 0 0 1.1em; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.2rem, 5vw, 1.4rem); line-height: 1.55; text-wrap: balance; }
+.names {
+  margin: .25em 0 .15em; font-family: var(--font-names); font-weight: 500;
+  font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 1.15; letter-spacing: .02em;
+  display: flex; flex-direction: column; align-items: center;
+}
+.names .amp { font-family: var(--font-display); font-size: .6em; font-weight: 400; line-height: 1.25; margin: .05em 0; }
+
+/* זהב שמפניה אחיד עם הטבעה רכה; הצל זז בעדינות לפי האלומה */
+.gold-text {
+  color: var(--gold-ink);
+  text-shadow:
+    var(--sh-x) 1px 0 rgba(255, 252, 240, .9),
+    calc(var(--sh-x) * -1.4) 2px 6px rgba(110, 80, 25, .2);
+}
+
+.rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 1.5em auto 1.3em; }
+.rule i { width: 54px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.rule i:last-child { transform: scaleX(-1); }
+.rule b { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--gold); }
+
+.parents { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.parents div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.parents small { font-size: .9rem; letter-spacing: .05em; color: var(--gold-deep); }
+.parents span { font-family: var(--font-display); font-size: clamp(1.1rem, 4.6vw, 1.3rem); line-height: 1.4; text-wrap: balance; }
+
+.date-line { margin: 0; font-size: 1.1rem; color: var(--ink); letter-spacing: .02em; }
+.dot { color: var(--gold); margin: 0 .55em; }
+.date-big { margin: .15em 0 .2em; font-family: var(--font-names); font-weight: 500; font-size: clamp(2.3rem, 9.5vw, 3.1rem); letter-spacing: .05em; font-variant-numeric: lining-nums; }
+.chuppah-line { margin: .6em 0 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 5vw, 1.4rem); line-height: 1.5; }
+.chuppah-line small, .venue small { font-family: var(--font-body); font-size: 1.02rem; color: var(--ink-soft); letter-spacing: .02em; }
+.venue { margin: 1.1em 0 0; font-family: var(--font-display); font-size: clamp(1.2rem, 5vw, 1.4rem); line-height: 1.55; }
+
+/* ---------- קופסת הטבעת ---------- */
+.ring-scene { height: 62svh; min-height: 380px; }
+.box-rest { display: block; width: var(--bw); height: calc(var(--bw) * 1.136); margin: 2svh auto 0; }
+.box-holder {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  width: var(--bw); height: calc(var(--bw) * 1.136);
+  will-change: transform, opacity; transform-origin: 50% 50%; opacity: 0;
+}
+/* שתי גרסאות קבועות (מטושטשת וחדה) שמתחלפות באטימות — בלי לחשב טשטוש בכל פריים */
+.box-face { position: absolute; inset: 0; will-change: opacity; }
+.box-soft { filter: blur(6px); opacity: 0; }
+.box-soft img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; }
+.box-img { position: absolute; left: 0; right: 0; bottom: 0; }
+.box-img img { display: block; width: 100%; height: auto; }
+.box-open, .box-empty { opacity: 0; }
+.box-shadow {
+  position: absolute; left: 4%; right: 4%; bottom: -16px; height: 34px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(84, 62, 24, .38), rgba(84, 62, 24, .12) 60%, transparent);
+  transform: translateX(calc(var(--sh-x) * -9)) scaleX(1.05);
+}
+
+/* ---------- כפתורים ---------- */
+.actions-sec { padding: 4svh max(18px, env(safe-area-inset-right, 0px)) 14svh max(18px, env(safe-area-inset-left, 0px)); }
+.ring-rest { display: block; margin: 0 auto; width: min(36vw, 150px); height: min(46vw, 190px); }
+.wc-arch-l { left: -12%; top: 0; width: min(46vw, 260px); opacity: .55; }
+.wc-arch-r { right: -12%; top: 14svh; width: min(44vw, 250px); opacity: .5; }
+
+.actions { display: flex; justify-content: center; gap: clamp(10px, 3.4vw, 28px); margin-top: 7svh; }
+.act {
+  --beam: 0;
+  position: relative; flex: 0 1 132px; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 20px 8px 17px; border-radius: 14px;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 249, 230, calc(var(--beam) * .95)), transparent 70%),
+    linear-gradient(105deg, transparent calc(var(--lx) * 100% - 30%), rgba(255, 255, 255, .35) calc(var(--lx) * 100%), transparent calc(var(--lx) * 100% + 30%)),
+    rgba(250, 245, 235, .42);
+  backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid rgba(200, 169, 98, calc(.45 + var(--beam) * .4));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, calc(.5 + var(--beam) * .5)),
+    0 calc(8px + var(--beam) * 10px) calc(24px + var(--beam) * 20px) -16px rgba(120, 92, 40, calc(.25 + var(--beam) * .25)),
+    0 -2px calc(var(--beam) * 22px) rgba(255, 240, 200, calc(var(--beam) * .5));
+  font-family: var(--font-body); font-size: 1rem; font-weight: 500; letter-spacing: .02em; line-height: 1.25; text-align: center;
+  color: var(--ink); text-decoration: none; cursor: pointer;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), background-color .3s;
+}
+.act svg { width: 28px; height: 28px; fill: none; stroke: var(--gold-deep); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 calc(var(--beam) * 6px) rgba(255, 235, 180, .9)); }
+.act:hover { transform: translateY(-2px); }
+.act:active { transform: translateY(0) scale(.98); }
+.act:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- טיימר ---------- */
+.timer-sec { padding: 6svh 20px 12svh; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.eyebrow { margin: 0 0 22px; font-size: 1rem; letter-spacing: .16em; color: var(--gold-deep); }
+.timer-frame { position: relative; width: min(82vw, 330px); aspect-ratio: 1; display: grid; place-items: center; }
+.has-3d .frame-ring { display: none; }
+.frame-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0;
+  filter: drop-shadow(calc(var(--sh-x) * -2) 3px 4px rgba(120, 92, 40, .25)); }
+.timer { position: relative; display: grid; grid-template-columns: repeat(4, auto); gap: clamp(10px, 3.6vw, 20px); direction: ltr; }
+.timer div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.timer b { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 8.6vw, 42px); line-height: 1; font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+.timer span { font-size: .9rem; letter-spacing: .06em; color: var(--ink-soft); }
+.timer-date { margin: 22px 0 0; font-family: var(--font-display); font-size: 1.1rem; color: var(--ink-soft); letter-spacing: .05em; }
+.wc-pom-r { right: -6%; top: 0; width: min(38vw, 200px); opacity: .7; }
+.wc-flower-l { left: -4%; bottom: 6svh; width: min(30vw, 160px); opacity: .65; }
+
+/* ---------- בלוקים: שירים, ברכות, תמונות ---------- */
+.block { padding: 10svh max(22px, env(safe-area-inset-right, 0px)) 10svh max(22px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.block-title { margin: 0; font-family: var(--font-names); font-weight: 500; color: var(--gold-ink); font-size: clamp(1.9rem, 7.6vw, 2.4rem); letter-spacing: .02em; text-wrap: balance; }
+.block-sub { margin: 10px 0 28px; font-size: 1.05rem; color: var(--ink-soft); max-width: 34ch; text-wrap: balance; }
+.wc-pom-l { left: -8%; top: 2svh; width: min(36vw, 190px); opacity: .6; }
+.wc-flower-r { right: -6%; bottom: 4svh; width: min(30vw, 160px); opacity: .6; }
+.wc-pombr-l { left: -8%; top: 6svh; width: min(34vw, 180px); opacity: .6; }
+.wc-flower-r2 { right: -6%; top: 30svh; width: min(30vw, 160px); opacity: .55; }
+
+.form, .wish-card {
+  width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; text-align: right;
+  padding: 26px 22px; border-radius: 18px;
+  background: rgba(250, 246, 238, .5);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 169, 98, .4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px -30px rgba(110, 85, 40, .5);
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field span { font-size: .95rem; color: var(--ink-soft); letter-spacing: .03em; }
+.field input, .field textarea {
+  font: inherit; font-size: 16px; color: var(--ink);
+  padding: 11px 2px 9px; border: 0; border-bottom: 1px solid rgba(168, 138, 69, .5);
+  background: transparent; border-radius: 0; outline: none; resize: vertical;
+}
+.field textarea { border: 1px solid rgba(168, 138, 69, .4); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, .35); }
+.field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+
+.glass-btn, .ghost-btn {
+  font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .03em; cursor: pointer; text-decoration: none; text-align: center;
+  padding: 13px 22px; border-radius: 999px; color: var(--ink);
+  border: 1px solid rgba(200, 169, 98, .75);
+  background: linear-gradient(105deg, rgba(255, 250, 236, .5), rgba(240, 226, 190, .55) calc(var(--lx) * 100%), rgba(255, 250, 236, .5));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 8px 20px -14px rgba(120, 92, 40, .6);
+  transition: transform .25s, box-shadow .25s;
+}
+.ghost-btn { background: transparent; box-shadow: none; border-color: rgba(168, 138, 69, .45); color: var(--ink-soft); }
+.glass-btn:hover, .ghost-btn:hover { transform: translateY(-1px); }
+.glass-btn:disabled { opacity: .55; cursor: default; transform: none; }
+.glass-btn:focus-visible, .ghost-btn:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.form-msg { margin: 0; min-height: 1.3em; font-size: 14px; text-align: center; color: var(--gold-deep); }
+.form-msg.err { color: #9A4B3C; }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 999px; border: 1px solid rgba(200, 169, 98, .4); background: rgba(250, 246, 238, .45); max-width: 100%; }
+.tabs button {
+  font: inherit; font-size: .95rem; padding: 9px 12px; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: var(--ink-soft); white-space: nowrap;
+}
+.tabs button[aria-selected="true"] { background: rgba(255, 252, 244, .95); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(120, 92, 40, .5), inset 0 0 0 1px rgba(200, 169, 98, .5); }
+.pane { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.pane[hidden] { display: none; }
+.pane .field { align-self: stretch; }
+.row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.row[hidden] { display: none; }
+.hint { margin: 0; font-size: 13px; color: var(--ink-soft); text-align: center; }
+
+.rec { display: flex; align-items: center; gap: 16px; }
+.rec-btn {
+  width: 74px; height: 74px; border-radius: 50%; cursor: pointer; padding: 0; display: grid; place-items: center;
+  border: 1px solid rgba(200, 169, 98, .8);
+  background: radial-gradient(circle at 40% 30%, #FFFDF7, #F1E6CE);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(120, 92, 40, .7);
+}
+.rec-btn i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #C8A962, #9C7D3C); transition: border-radius .25s, width .25s, height .25s; }
+.rec-btn.recording i { width: 20px; height: 20px; border-radius: 4px; }
+.rec-btn.recording { animation: recPulse 1.4s ease-in-out infinite; }
+@keyframes recPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 169, 98, .45); } 50% { box-shadow: 0 0 0 12px rgba(200, 169, 98, 0); } }
+.rec-time { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; color: var(--ink-soft); min-width: 3.2em; }
+audio { width: 100%; }
+
+.sign-pad {
+  width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; touch-action: none; cursor: crosshair;
+  background: rgba(255, 253, 247, .75);
+  border: 1px solid rgba(200, 169, 98, .45);
+  box-shadow: inset 0 0 0 6px rgba(255, 253, 247, .6), inset 0 0 0 7px rgba(200, 169, 98, .22);
+}
+
+.photos[hidden] { display: none; }
+.qr-card { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.qr-card canvas { width: 180px; height: 180px; border-radius: 10px; background: #fff; padding: 10px; border: 1px solid rgba(200, 169, 98, .5); }
+
+/* ---------- סיום ---------- */
+.closing { position: relative; padding: 8svh 20px 16svh; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.closing-seal { width: 64px; height: auto; filter: drop-shadow(0 4px 6px rgba(70, 50, 15, .25)); }
+.closing-names { margin: 16px 0 4px; font-family: var(--font-names); font-weight: 500; color: var(--gold-ink); font-size: 1.8rem; }
+.closing-date { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.wc-pom-foot { left: 50%; bottom: 3svh; width: 160px; margin-left: -80px; opacity: .35; }
+
+/* =====================================================================
+   מסכים רחבים
+   ===================================================================== */
+@media (min-width: 760px) {
+  .corner { width: 96px; height: 96px; }
+  .c-tl, .c-tr { top: 22px; } .c-bl, .c-br { bottom: 22px; }
+  .c-tl, .c-bl { left: 22px; } .c-tr, .c-br { right: 22px; }
+  .act { flex-basis: 150px; padding: 22px 10px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal.breathe, .seal-hint, .rec-btn.recording { animation: none; }
+}
+
+/* =====================================================================
+   גרסה 2 — שלושה בלוקי נייר עם מעברים חדים (Tactile Editorial Cuts)
+   סדר השכבות בתוך הדף (מלמטה למעלה):
+   צבע הבלוקים → טקסטורת כותנה → אלומת אור וגיבסניות → איורי צבעי מים →
+   הקופסה → הטקסט → הטבעת. כך הקופסה והטבעת חוצות את קווי התפר בין הבלוקים.
+   ===================================================================== */
+main { z-index: auto; }
+.paper-vignette { display: none; }
+.band { position: relative; }
+.band::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+  z-index: -4; pointer-events: none;
+}
+.band-1::before { background: #FBF9F5; }
+.band-2::before { background: #F2ECE1; box-shadow: inset 0 10px 20px -12px rgba(45, 38, 28, 0.09); }
+.band-3::before { background: #EAECE6; box-shadow: inset 0 10px 20px -12px rgba(45, 38, 28, 0.09); }
+.paper-grain {
+  position: absolute; inset: 0; z-index: -3; pointer-events: none;
+  background: url("../assets/img/paper-cotton.webp") repeat; background-size: 640px 640px;
+  mix-blend-mode: multiply; opacity: 0.28;
+}
+.page > .light-layer { z-index: -2; }
+.page > .gyps-layer { z-index: -2; }
+
+/* ---------- מעטפת הסטודיו ---------- */
+.envelope { background: #F0EAE0; }
+.flap-wrap { filter: none !important; }
+.flap-photo { position: absolute; inset: 0; background-repeat: no-repeat; }
+.flap-top { filter: drop-shadow(0 6px 10px rgba(60, 45, 20, .16)) !important; }
+.seal { width: 160px; aspect-ratio: 1; filter: drop-shadow(0 4px 6px rgba(70, 50, 15, .22)); }
+.seal-hint {
+  left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap;
+  padding: 11px 22px; border-radius: 999px;
+  background: rgba(253, 251, 247, .94);
+  box-shadow: 0 8px 22px -10px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(200, 169, 98, .35);
+  font-size: 15px; font-weight: 500; letter-spacing: .08em; color: #3E3A33;
+  animation: none;
+}
+
+/* ---------- חשיפת השמות ---------- */
+.names > span:not(.amp) { display: block; overflow: hidden; padding: .06em .1em .12em; }
+.names .nm-in { display: inline-block; will-change: transform; }
+.names .amp {
+  font-family: 'Pinyon Script', var(--font-display); font-size: .95em; font-weight: 400;
+  line-height: 1; margin: .02em 0 .05em; display: inline-block;
+}
+
+/* ---------- בלוק 2: מקום, טבעת, טיימר, קישורים ---------- */
+.venue-sec { padding: 13svh 22px 15svh; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.venue-sec .venue { margin: 0; }
+.venue-sec .eyebrow { margin-bottom: 14px; }
+.venue-sec .ring-rest { width: 85px; height: 112px; margin: 7svh auto 5svh; }
+.venue-sec .wc-arch-l { left: -14%; top: 22%; width: min(36vw, 210px); opacity: .5; }
+.venue-sec .wc-arch-r { right: -14%; top: 48%; width: min(34vw, 200px); opacity: .45; }
+.venue-sec .wc-pom-r { right: -10%; top: auto; bottom: 2svh; width: min(30vw, 170px); opacity: .55; }
+.timer-frame { width: auto; aspect-ratio: auto; display: block; }
+.timer { display: flex; direction: ltr; justify-content: center; gap: 0; }
+.timer div { padding: 0 clamp(12px, 4.4vw, 22px); border-right: 1px solid rgba(154, 123, 62, 0.35); }
+.timer div:last-child { border-right: 0; }
+
+/* קישורים טיפוגרפיים: אייקון קו + טקסט + קו זהב דקיק, בלי קופסה */
+.actions { margin-top: 8svh; gap: clamp(16px, 6vw, 40px); align-items: flex-end; }
+.act, .act:hover, .act:active {
+  flex: 0 1 auto; min-width: 0; padding: 4px 2px 9px; gap: 8px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(168, 138, 69, .75);
+  font-size: .98rem; font-weight: 400; color: var(--ink);
+}
+.act:hover { transform: translateY(-1px); }
+.act svg { width: 26px; height: 26px; stroke-width: 1.1; }
+
+/* ---------- בלוק 3: שיר ואיחולים ישירות על הנייר ---------- */
+.form, .wish-card {
+  padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.field textarea, .field textarea:focus {
+  border: 0; border-bottom: 1px solid rgba(154, 123, 62, .45); border-radius: 0; background: transparent; padding: 10px 2px;
+}
+.field input:focus, .field textarea:focus { box-shadow: none; border-bottom-color: #9A7B3E; }
+.tabs { border: 0; background: none; padding: 0; gap: clamp(18px, 7vw, 34px); justify-content: center; margin-bottom: 26px; }
+.tabs button {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 4px 2px 8px; border-radius: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid transparent; font-size: .92rem;
+}
+.tabs button svg { width: 22px; height: 22px; fill: none; stroke: #9A7B3E; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button[aria-selected="true"] { background: none; box-shadow: none; color: var(--ink); border-bottom-color: #9A7B3E; }
+.glass-btn, .glass-btn:hover {
+  border: 0; color: #FFFDF7; letter-spacing: .06em;
+  background: linear-gradient(180deg, #CFB57E, #A98A4B);
+  box-shadow: none;
+}
+.ghost-btn { border-color: rgba(154, 123, 62, .45); }
+.sign-pad { border: 0; border-radius: 0; box-shadow: none; background: rgba(255, 255, 255, .32); border-bottom: 1px solid rgba(154, 123, 62, .45); }
+
+@media (min-width: 760px) {
+  .venue-sec .ring-rest { width: 110px; height: 144px; }
+  .act { padding: 4px 4px 10px; }
+}
+.venue-sec { padding-top: 9svh; }
+.venue-sec .ring-rest { margin: 0 auto 6svh; }
+.venue-sec .eyebrow-venue { margin-top: 9svh; }
+.venue-sec .actions { margin-top: 5svh; }
+.names .amp { font-size: 1.45em; line-height: .9; margin: .04em 0 0; color: var(--gold-ink); }
+
+/* =====================================================================
+   גרסה 2 — סבב תיקונים 3: פונטים, עימוד אוורירי, טבעת שהופכת למסגרת
+   ===================================================================== */
+:root { --font-names: 'Frank Ruhl Libre', serif; --font-display: 'Frank Ruhl Libre', serif; --font-body: 'Assistant', sans-serif; }
+
+/* השמות והתאריך: Frank Ruhl Libre דק */
+.names, .names > span:not(.amp), .date-big { font-family: 'Frank Ruhl Libre', serif !important; font-weight: 300 !important; }
+.names .amp {
+  font-family: 'Cormorant Garamond', serif !important; font-style: italic; font-weight: 400;
+  font-size: 2.2rem; color: #A68646; line-height: 1; margin: .1em 0;
+}
+/* כל שאר הטקסטים בהזמנה */
+.bsd, .kicker, .lead, .parents small, .parents span, .date-line, .chuppah-line, .chuppah-line small, .venue, .venue small, .timer-date {
+  font-family: 'Assistant', sans-serif !important; font-weight: 300 !important; letter-spacing: 0.14em;
+}
+
+/* עימוד ההזמנה */
+.invite { min-height: 0; padding: 60px max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
+.inv-group { margin-bottom: 44px; }
+.inv-group:last-child { margin-bottom: 0; }
+.arch-top { display: block; width: 190px; height: auto; margin: 0 auto 26px; mix-blend-mode: multiply; pointer-events: none; user-select: none; }
+.bsd { position: static; margin: 0 0 18px; font-size: .95rem; color: var(--ink-soft); }
+.kicker { margin: 0 0 10px; }
+.lead { margin: 0; font-size: clamp(.95rem, 4vw, 1.12rem); line-height: 1.7; }
+
+/* ההורים: שני צדדים זהים — תווית בשורה אחת, שמות בשורה אחת */
+.parents { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 0; }
+.parents div { display: grid; grid-template-rows: auto auto; gap: 6px; align-content: start; }
+.parents small, .parents span { white-space: nowrap; }
+.parents small { font-size: .82rem; color: var(--gold-deep); }
+.parents span { font-size: clamp(.74rem, 3.25vw, 1.02rem); line-height: 1.5; }
+
+/* קופסת הטבעת: 48px מתחת להורים */
+.ring-scene { height: auto; min-height: 0; padding: 48px 0 0; }
+.ring-scene .box-rest { margin: 0 auto; }
+
+/* המועד והמקום: 60px מתחת לקופסה */
+.date-sec { padding: 60px 22px 100px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.date-sec .date-line { margin: 0; }
+.date-sec .date-big { margin: .3em 0 .25em; }
+.date-sec .chuppah-line { margin: 0; line-height: 1.8; }
+.date-sec .venue { margin: 34px 0 0; line-height: 1.8; }
+
+/* בלוק 2: הטבעת הבודדת, ואז מסגרת הטיימר */
+.venue-sec .ring-rest { width: 85px; height: 112px; margin: 0 auto 4svh; }
+.timer-frame { width: min(84vw, 330px); aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 10px; }
+.timer-frame .timer div { padding: 0 clamp(8px, 2.8vw, 14px); }
+.timer-frame .timer b { font-size: clamp(26px, 7.6vw, 36px); }
+.timer-frame .timer-date { margin: 4px 0 0; font-size: .82rem; color: var(--ink-soft); }
+@media (min-width: 760px) { .venue-sec .ring-rest { width: 110px; height: 144px; } }
+.ring3d, .ring-float { z-index: 0; }   /* הטבעת עוברת מאחורי הטקסט ומעל בלוקי הצבע */
+.timer-frame .eyebrow { margin: 0 0 2px; font-size: .85rem; }
+
+/* קופסת הטבעת: עומק שדה — הגרסה הרכה בטשטוש 8px */
+.box-soft { filter: blur(8px); }
+.box-open, .box-soft .box-open { transform-origin: 50% 100%; will-change: opacity, transform; }
+
+/* =====================================================================
+   סבב 5 — מעטפה פיזיקלית: כנפיים בשני מקטעים, הצללה לפי זווית, צל מוטל,
+   סדק בחותם ושבבי שעווה
+   ===================================================================== */
+.envelope .flap-wrap { filter: none !important; transform-style: preserve-3d; will-change: transform; }
+.flap-seg { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.flap-face { position: absolute; inset: 0; }
+.flap-face > i { position: absolute; inset: 0; pointer-events: none; }
+.flap-back { visibility: hidden; }
+.envelope .flap-shade { background: rgb(58, 44, 22); opacity: 0; }
+.flap-glow { background: rgb(255, 252, 244); opacity: 0; }
+.envelope .flap-liner {
+  opacity: 1;
+  background: linear-gradient(170deg, rgba(255, 255, 255, .25), rgba(120, 95, 50, .08)),
+              url("../assets/img/paper-cotton.webp") 0 0 / 520px 520px, #ECE3D2;
+  background-blend-mode: normal, multiply, normal;
+}
+.flap-cast { position: absolute; inset: 0; filter: blur(18px); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.flap-cast > i { position: absolute; inset: 0; background: rgba(58, 42, 16, .6); }
+.env-cast { display: none; }
+.seal-piece { position: absolute; filter: drop-shadow(0 4px 5px rgba(70, 50, 15, .28)) drop-shadow(0 1px 1px rgba(70, 50, 15, .3)); }
+.seal-piece img { display: block; width: 100%; height: 100%; }
+.seal-crack { position: absolute; z-index: 12; pointer-events: none; overflow: visible; }
+.seal-crack polyline { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.seal-crack .ck-dark { stroke: rgba(66, 36, 16, .6); stroke-width: 1.2px; }
+.seal-crack .ck-lite { stroke: rgba(255, 238, 205, .55); stroke-width: 1px; }
+.wax-chip { position: absolute; z-index: 13; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(60, 40, 10, .45)); will-change: transform; }
+.wax-chip > i { position: absolute; inset: 0; background-repeat: no-repeat; }
+.wax-dust { position: absolute; z-index: 13; width: 2px; height: 2px; border-radius: 50%; background: rgba(176, 146, 92, .85); pointer-events: none; }
+.seal.breathe { animation: none; }
+
+/* ---------- סבב 6: כפתורי שעווה מצולמים ----------
+   חותם שעווה נוטף (יומן, ניווט, הקלטה) ומריחת שעווה (שליחה). המילה והאייקון
+   מובלטים מהשעווה בלבן: צל כהה מתחת, הבהרה דקה מעל, קו מעט עבה. */
+.wax-seal, .wax-smear { position: relative; isolation: isolate; }
+.wax-seal::before, .wax-smear::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background-repeat: no-repeat; }
+.wax-seal::before {
+  left: -7%; right: -7%; top: -8%; aspect-ratio: 420 / 618;
+  background-image: url("../assets/img/wax-drip.webp"); background-size: 100% 100%;
+  filter: drop-shadow(0 5px 6px rgba(70, 52, 20, .26)) drop-shadow(0 1px 1.5px rgba(70, 52, 20, .32));
+}
+.wax-smear::before {
+  inset: -22% -12%;
+  background-image: url("../assets/img/wax-smear.webp"); background-size: 100% 100%;
+  filter: drop-shadow(0 4px 5px rgba(70, 48, 12, .28));
+}
+.wax-seal, .wax-smear,
+.glass-btn.wax-smear, .glass-btn.wax-smear:hover, .glass-btn.wax-smear:active {
+  /* הטבעה בשעווה: אותו גוון כמו השעווה, קצה בהיר למעלה-שמאל וקצה כהה למטה-ימין, כמו המונוגרמה בחותם */
+  color: #D3BA8B; background: none; border: 0; box-shadow: none; border-radius: 0;
+  font-family: 'Frank Ruhl Libre', serif; font-weight: 400; letter-spacing: .06em;
+  text-shadow: -.7px -.8px 0 rgba(255, 247, 224, .9), .8px 1px 0 rgba(88, 62, 24, .9), 0 0 2px rgba(88, 62, 24, .3), 0 2px 3px rgba(48, 30, 6, .62), 0 3px 8px rgba(48, 30, 6, .35);
+}
+.glass-btn.wax-smear { padding: 15px 34px; font-size: 15.5px; }
+.wax-smear:hover { transform: translateY(-1px); }
+.wax-smear:active, .wax-seal:active { transform: translateY(1px) scale(.985); }
+.glass-btn.wax-smear:disabled { opacity: .6; }
+.wax-seal svg { fill: none; stroke: #D3BA8B; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(-.6px -.7px 0 rgba(255, 245, 218, .85)) drop-shadow(.7px .9px 0 rgba(96, 70, 30, .78)) drop-shadow(0 2px 2.5px rgba(48, 30, 6, .6)); }
+
+/* יומן וניווט */
+.venue-sec .actions { margin-top: 11svh; gap: clamp(12px, 4.5vw, 34px); align-items: flex-start; padding-bottom: 78px; }
+.act.wax-seal, .act.wax-seal:hover, .act.wax-seal:active {
+  width: clamp(92px, 26vw, 112px); min-width: 0; height: auto; aspect-ratio: 1 / .86; flex: 0 0 auto;
+  padding: 0 4px 6px; border: 0; gap: 4px; justify-content: center;
+  font-size: clamp(11.5px, 3.1vw, 13px); font-weight: 400; white-space: nowrap;
+}
+.act.wax-seal svg { width: 24px; height: 24px; stroke: #D3BA8B; stroke-width: 1.7; }
+.act.wax-seal:hover { transform: translateY(-2px); }
+
+/* הקלטה */
+.rec-btn.wax-seal { width: 108px; height: 93px; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 0 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: inherit; font-size: 13px; }
+.rec:has(.wax-seal) { margin-bottom: 80px; }
+.rec-btn.wax-seal svg { width: 26px; height: 26px; }
+.rec-btn.wax-seal .l-rec, .rec-btn.wax-seal.recording .l-idle { display: none; }
+.rec-btn.wax-seal.recording .l-rec { display: inline; }
+.rec-btn.wax-seal.recording { animation: waxPulse 1.6s ease-in-out infinite; }
+@keyframes waxPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+
+/* התפוררות החותם */
+.seal-frags { position: absolute; z-index: 11; pointer-events: none; perspective: 700px; filter: drop-shadow(0 2px 2px rgba(60, 40, 10, .35)); }
+.seal-frags .frag { position: absolute; background-repeat: no-repeat; will-change: transform; backface-visibility: visible; }
+.seal-crack path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.seal-crack .ck-dark { stroke: rgba(66, 36, 16, .7); stroke-width: 1.1px; }
+.seal-crack .ck-lite { stroke: rgba(255, 238, 205, .5); stroke-width: .9px; }
+
+/* קופסת הטבעת: רצף פריימים מצולם על קנבס (עומק שדה בטשטוש CSS) */
+.box-seq { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: filter; }
+.box-holder .box-empty { opacity: 0; }
+
+/* סבב 8: קריאות כפתורי השעווה — כיתוב שמנת בהיר ומודגש, מוטבע בעדינות, עם צל כהה שמפריד אותו מהזהב */
+.wax-seal, .wax-smear,
+.glass-btn.wax-smear, .glass-btn.wax-smear:hover, .glass-btn.wax-smear:active {
+  color: #FFF8E8; font-weight: 700; letter-spacing: .03em;
+  text-shadow: 0 1px 0 rgba(92, 62, 14, .95), 0 1.5px 2px rgba(52, 32, 4, .75), 0 0 7px rgba(60, 38, 8, .55), 0 -.6px 0 rgba(255, 250, 235, .35);
+}
+.wax-seal svg, .act.wax-seal svg { stroke: #FFF8E8; stroke-width: 2.1;
+  filter: drop-shadow(0 1px 0 rgba(92, 62, 14, .95)) drop-shadow(0 1.5px 2px rgba(52, 32, 4, .7)) drop-shadow(0 0 4px rgba(60, 38, 8, .45)); }
+.act.wax-seal, .act.wax-seal:hover, .act.wax-seal:active { font-size: clamp(12.5px, 3.5vw, 14px); letter-spacing: 0; }
+.act.wax-seal svg { width: 26px; height: 26px; }
+.rec-btn.wax-seal { font-size: 14px; }
+.glass-btn.wax-smear { font-size: 16.5px; }

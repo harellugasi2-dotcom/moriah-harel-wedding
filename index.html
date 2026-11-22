@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F3EB">
+  <title>מוריה והראל · הזמנה לחתונה</title>
+  <meta name="description" content="מוריה בובי והראל לוגסי מתחתנים · 14.02.2027 · אולמי חצר המלכה">
+  <!-- תצוגה מקדימה בוואטסאפ / פייסבוק / טלגרם. הכתובת המלאה מתעדכנת אוטומטית: node tools/set-site-url.js <כתובת> -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="מוריה והראל">
+  <meta property="og:title" content="מוריה והראל מתחתנים">
+  <meta property="og:description" content="יום ראשון · 14.02.2027 · אולמי חצר המלכה · לחצו לפתיחת ההזמנה">
+  <meta property="og:url" content="https://moriah-harel-wedding.vercel.app/">
+  <meta property="og:image" content="https://moriah-harel-wedding.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://moriah-harel-wedding.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="חותם שעווה זהב M&amp;H על מעטפת נייר">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/seal.webp">
+  <link rel="apple-touch-icon" href="assets/img/seal.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400&family=Cormorant+Garamond:ital,wght@1,400&family=Frank+Ruhl+Libre:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/envelope-real.webp">
+  <link rel="preload" as="image" href="assets/img/seal-real.webp">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked">
+
+  <!-- שכבות קבועות: הצללת נייר, אלומת אור, גיבסניות, הטבעת הנודדת -->
+  <div class="paper-vignette" aria-hidden="true"></div>
+  <canvas class="sparkle-layer" id="sparkleCanvas" aria-hidden="true"></canvas>
+  <button class="mute-btn" id="muteBtn" type="button" aria-label="השתקת צלילים" aria-pressed="false">
+    <svg viewBox="0 0 24 24" class="ico-on"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.5a8 8 0 0 1 0 11"/></svg>
+    <svg viewBox="0 0 24 24" class="ico-off"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+
+  <!-- פתיחה: מעטפה על כל המסך -->
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="פתיחת ההזמנה">
+    <div class="flap-wrap flap-left" data-flap="left"></div>
+    <div class="flap-wrap flap-right" data-flap="right"></div>
+    <div class="flap-wrap flap-bottom" data-flap="bottom"></div>
+    <div class="flap-wrap flap-top" data-flap="top"></div>
+    <div class="seal" id="seal">
+      <div class="seal-half seal-a"><img src="assets/img/seal-real.webp" alt=""></div>
+      <div class="seal-half seal-b"><img src="assets/img/seal-real.webp" alt=""></div>
+    </div>
+    <p class="seal-hint" id="sealHint">שברו את החותם לפתיחה</p>
+  </div>
+
+  <div class="page">
+    <div class="light-layer" id="lightLayer" aria-hidden="true"></div>
+    <canvas class="gyps-layer" id="gypsCanvas" aria-hidden="true"></canvas>
+    <!-- במה: הקופסה והטבעת ממוקמות בקואורדינטות המסמך, כך שהן נגללות יחד עם הטקסט בלי ריצוד -->
+    <div class="stage" aria-hidden="true">
+      <div class="box-holder" id="boxHolder">
+        <div class="box-shadow"></div>
+        <!-- רצף פריימים מצולם של פתיחת הקופסה, נגלל לפי הגלילה -->
+        <canvas class="box-seq" id="boxSeq"></canvas>
+        <div class="box-img box-empty"><img src="assets/img/box-empty.webp" width="634" height="720" alt=""></div>
+      </div>
+      <!-- הטבעת התלת-ממדית (WebGL) -->
+      <canvas class="ring3d" id="ring3d"></canvas>
+      <!-- גיבוי לדפדפנים בלי WebGL -->
+      <div class="ring-float" id="ringFloat">
+        <div class="ring-spin" id="ringSpin">
+          <img src="assets/img/ring.webp" width="508" height="636" alt="" class="ring-img">
+          <i class="sheen sheen-ring"></i>
+          <i class="glint" id="glint"></i>
+          <i class="glint glint-2" id="glint2"></i>
+        </div>
+      </div>
+    </div>
+  <main id="site">
+
+    <!-- ההזמנה -->
+    <!-- בלוק 1: ההזמנה והמשפחות (שנהב-כותנה) -->
+    <div class="band band-1">
+    <section class="invite" id="invite">
+      <div class="corner c-tr" aria-hidden="true"></div>
+      <div class="corner c-tl" aria-hidden="true"></div>
+      <div class="invite-text" id="inviteText">
+        <!-- 1) קשת ירושלמית וענף רימונים, בס"ד ומשפטי הפתיחה -->
+        <div class="inv-group">
+          <img class="arch-top" src="assets/img/watercolor-arch.webp" width="484" height="470" alt="">
+          <p class="bsd" data-cfg="invitation.topBlessing"></p>
+          <p class="kicker" data-cfg="invitation.opening"></p>
+          <p class="lead" data-cfg="invitation.inviteLine"></p>
+        </div>
+        <!-- 2) השמות -->
+        <div class="inv-group">
+          <h1 class="names gold-text">
+            <span data-cfg="couple.brideFull"></span>
+            <span class="amp" aria-hidden="true">&amp;</span>
+            <span data-cfg="couple.groomFull"></span>
+          </h1>
+        </div>
+        <!-- 3) ההורים, בסימטריה -->
+        <div class="inv-group inv-parents">
+          <div class="parents" id="parents"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) קופסת הטבעת — רק מתחת להורים -->
+    <section class="ring-scene" id="ringScene" aria-label="קופסת הטבעת">
+      <i class="box-rest" id="boxRest"></i>
+    </section>
+
+    <!-- 5) המועד, ומיד אחריו המקום -->
+    <section class="date-sec" id="dateSec">
+      <p class="date-line"><span data-cfg="event.dayLabel"></span><span class="dot">·</span><span data-cfg="event.hebrewDate"></span></p>
+      <p class="date-big gold-text" data-cfg="event.gregorianDate"></p>
+      <p class="chuppah-line"><span data-cfg="event.chuppahLine"></span><br><small data-cfg="event.timeNote"></small></p>
+      <p class="venue"><span data-cfg="venue.name"></span><span class="dot">·</span><span data-cfg="venue.hall"></span><br><small data-cfg="venue.address"></small></p>
+    </section>
+    </div>
+
+    <!-- בלוק 2: המקום, הטבעת, הטיימר וכפתורי הניווט (אבן-שמפניה) -->
+    <div class="band band-2">
+    <section class="venue-sec" id="actionsSec">
+      <img class="wc wc-arch-l" data-speed="0.3" src="assets/img/wc-arch-a.webp" alt="">
+      <img class="wc wc-arch-r" data-speed="0.2" src="assets/img/wc-arch-b.webp" alt="">
+      <img class="wc wc-pom-r" data-speed="0.25" src="assets/img/wc-pom-branch-a.webp" alt="">
+      <i class="ring-rest" id="ringRest"></i>
+      <div class="timer-frame" id="timerFrame">
+        <p class="eyebrow">עד החופה</p>
+        <div class="timer" id="timer" role="timer" aria-live="off" dir="ltr">
+          <div><b data-t="d">--</b><span>ימים</span></div>
+          <div><b data-t="h">--</b><span>שעות</span></div>
+          <div><b data-t="m">--</b><span>דקות</span></div>
+          <div><b data-t="s">--</b><span>שניות</span></div>
+        </div>
+        <p class="timer-date"><span data-cfg="event.gregorianDate"></span> · 20:00</p>
+      </div>
+      <nav class="actions" id="actions" aria-label="שמירה וניווט">
+        <button class="act wax-seal" id="actCal" type="button">
+          <svg viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="18" rx="2"/><path d="M6 13h20M11.5 5.5v5M20.5 5.5v5"/><path d="M13 19.5l2.2 2.2 4.3-4.6"/></svg>
+          <span>הוספה ליומן</span>
+        </button>
+        <a class="act wax-seal" id="actWaze" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32"><path d="M16 5.5 25.5 26 16 21.4 6.5 26z"/></svg>
+          <span>ניווט ב-Waze</span>
+        </a>
+        <a class="act wax-seal" id="actMaps" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32"><path d="M16 27.5s-8-7.7-8-13.6a8 8 0 0 1 16 0c0 5.9-8 13.6-8 13.6z"/><circle cx="16" cy="13.8" r="2.8"/></svg>
+          <span>Google Maps</span>
+        </a>
+      </nav>
+    </section>
+    </div>
+
+    <!-- בלוק 3: בקשת שיר וקיר האיחולים (מרווה-שמנת) -->
+    <div class="band band-3">
+    <!-- בקשת שיר -->
+    <section class="block songs" id="songs">
+      <img class="wc wc-pom-l" data-speed="0.25" src="assets/img/wc-pom-a.webp" alt="">
+      <img class="wc wc-flower-r" data-speed="0.12" src="assets/img/wc-flower-c.webp" alt="">
+      <h2 class="block-title">איזה שיר יגרום לכם לרקוד?</h2>
+      <p class="block-sub">שלחו בקשה ל-DJ, ונדאג שהיא תגיע לרחבה</p>
+      <form class="form" id="songForm" novalidate>
+        <label class="field"><span>שם השיר</span><input id="songName" name="song" required maxlength="120" autocomplete="off"></label>
+        <label class="field"><span>אמן (לא חובה)</span><input id="songArtist" name="artist" maxlength="120" autocomplete="off"></label>
+        <label class="field"><span>השם שלכם</span><input id="songGuest" name="name" required maxlength="80" autocomplete="name"></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="glass-btn wax-smear" id="songSend" type="submit">שליחת השיר</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- קיר איחולים -->
+    <section class="block wishes" id="wishes">
+      <img class="wc wc-pombr-l" data-speed="0.3" src="assets/img/wc-pom-branch-b.webp" alt="">
+      <img class="wc wc-flower-r2" data-speed="0.18" src="assets/img/wc-flower-d.webp" alt="">
+      <h2 class="block-title">קיר האיחולים</h2>
+      <p class="block-sub">השאירו לנו ברכה בקול, בכתב ידכם או במילים</p>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-voice" aria-controls="pane-voice" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>ברכה קולית</button>
+        <button role="tab" id="tab-draw" aria-controls="pane-draw" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2 2 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></svg>חתימה בכתב יד</button>
+        <button role="tab" id="tab-text" aria-controls="pane-text" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 5h12M12 5v14M9 19h6"/></svg>ברכה כתובה</button>
+      </div>
+      <div class="wish-card">
+        <label class="field"><span>השם שלכם</span><input id="wishName" maxlength="80" autocomplete="name"></label>
+
+        <div class="pane" id="pane-voice" role="tabpanel" aria-labelledby="tab-voice">
+          <div class="rec">
+            <button class="rec-btn wax-seal" id="recBtn" type="button" aria-label="התחלת הקלטה"><svg viewBox="0 0 32 32"><rect x="12" y="5" width="8" height="14" rx="4"/><path d="M8 15.5a8 8 0 0 0 16 0M16 23.5V27M12 27h8"/></svg><span class="l-idle">הקלטה</span><span class="l-rec">עצירה</span></button>
+            <span class="rec-time" id="recTime">00:00</span>
+          </div>
+          <p class="hint" id="recHint">לחצו על העיגול כדי להתחיל להקליט (עד דקה)</p>
+          <audio id="recAudio" controls hidden></audio>
+          <div class="row" id="recActions" hidden>
+            <button class="ghost-btn" id="recAgain" type="button">הקלטה מחדש</button>
+            <button class="glass-btn wax-smear" id="recSend" type="button">שליחת ההקלטה</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-draw" role="tabpanel" aria-labelledby="tab-draw" hidden>
+          <canvas class="sign-pad" id="signPad" aria-label="משטח חתימה"></canvas>
+          <div class="row">
+            <button class="ghost-btn" id="signClear" type="button">ניקוי</button>
+            <button class="glass-btn wax-smear" id="signSend" type="button">שליחת החתימה</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+          <label class="field"><span>הברכה</span><textarea id="wishText" rows="4" maxlength="1500"></textarea></label>
+          <button class="glass-btn wax-smear" id="textSend" type="button">שליחת הברכה</button>
+        </div>
+        <p class="form-msg" id="wishMsg" role="status"></p>
+      </div>
+    </section>
+
+    <!-- תמונות מהאורחים (מוסתר עד יום לפני האירוע) -->
+    <section class="block photos" id="photos" hidden>
+      <h2 class="block-title">הרגעים שלכם</h2>
+      <p class="block-sub">צילמתם? העלו לאלבום המשותף שלנו</p>
+      <a class="glass-btn wax-smear" id="albumBtn" target="_blank" rel="noopener">לאלבום המשותף</a>
+      <div class="qr-card">
+        <canvas id="qrCanvas" width="600" height="600" aria-label="קוד QR לאלבום"></canvas>
+        <button class="ghost-btn" id="qrDownload" type="button">הורדת קוד QR להדפסה</button>
+      </div>
+    </section>
+
+    <footer class="closing">
+      <img class="wc wc-pom-foot" data-speed="0.15" src="assets/img/wc-pom-b.webp" alt="">
+      <img class="closing-seal" src="assets/img/seal.webp" alt="">
+      <p class="closing-names"><span data-cfg="couple.bride"></span> &amp; <span data-cfg="couple.groom"></span></p>
+      <p class="closing-date" data-cfg="event.hebrewDate"></p>
+      <div class="corner c-br" aria-hidden="true"></div>
+      <div class="corner c-bl" aria-hidden="true"></div>
+    </footer>
+    </div>
+  </main>
+    <div class="paper-grain" aria-hidden="true"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/light.js"></script>
+  <script src="js/gypsophila.js"></script>
+  <script src="js/envelope.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/sparkle.js"></script>
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="js/ring3d.js"></script>
+</body>
+</html>
