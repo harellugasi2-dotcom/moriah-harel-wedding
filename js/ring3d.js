@@ -39,10 +39,10 @@ function init() {
     color: new THREE.Color('#E9C77F'), metalness: 1, roughness: 0.17,
     clearcoat: 0.35, clearcoatRoughness: 0.12, envMapIntensity: 1.25,
   });
+  // היהלום: פאות מבריקות עם ניגוד משלהן, כדי שיבלוט גם על נייר פנינה בהיר (שקיפות מלאה נעלמת עליו)
   const diamondMat = new THREE.MeshPhysicalMaterial({
-    metalness: 0, roughness: 0, transmission: 1, thickness: 0.55,
-    ior: 2.42, dispersion: 2.5, specularIntensity: 0.6, envMapIntensity: 0.95, flatShading: true,
-    color: new THREE.Color('#FFF8EA'),
+    metalness: 0.92, roughness: 0.03, envMapIntensity: 1.15, flatShading: true, vertexColors: true, side: THREE.DoubleSide, color: new THREE.Color('#F2F5F8'),
+    clearcoat: 1, clearcoatRoughness: 0,
   });
 
   /* ---------- גיאומטריה (רדיוס חיצוני = 1) ---------- */
@@ -73,7 +73,25 @@ function init() {
     new THREE.Vector2(g * 0.56, 0.12),
     new THREE.Vector2(0.0001, 0.12),
   ];
-  const diamond = new THREE.Mesh(new THREE.LatheGeometry(dProf, 16), diamondMat);
+  // כל טבעת קודקודים מוסטת בחצי צעד — פאות משולשות כמו בחיתוך בריליאנט
+  function brilliant(prof, seg) {
+    const P = (k, i) => { const a = (i + (k % 2) / 2) / seg * Math.PI * 2; return [Math.cos(a) * prof[k].x, prof[k].y, Math.sin(a) * prof[k].x]; };
+    const v = [];
+    for (let k = 0; k < prof.length - 1; k++) for (let i = 0; i < seg; i++) {
+      const o = k % 2;
+      const A = P(k, i), B = P(k, i + 1), C = P(k + 1, i + o), D = P(k + 1, i + 1), E = P(k + 1, i);
+      if (o) v.push(...A, ...C, ...B, ...A, ...E, ...C); else v.push(...A, ...E, ...B, ...B, ...E, ...D);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    // לכל פאה בהירות משלה: כך האבן נוצצת ומנוגדת גם על רקע בהיר
+    const c = [], tone = [1.25, 0.5, 0.95, 0.34, 1.15, 0.7, 0.42, 1.05];
+    for (let t = 0; t < v.length / 9; t++) { const k = tone[(t * 5 + (t >> 3)) % 8]; for (let j = 0; j < 3; j++) c.push(k, k, k * 1.03); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+    geo.computeVertexNormals();
+    return geo;
+  }
+  const diamond = new THREE.Mesh(brilliant(dProf, 16), diamondMat);
   const headY = 1.30;
   diamond.position.y = headY;
   ring.add(diamond);
@@ -120,11 +138,11 @@ function init() {
     const x = c.getContext('2d');
     if (annulus) {
       x.filter = 'blur(10px)';
-      x.strokeStyle = 'rgba(80,58,20,1)'; x.lineWidth = 22;
+      x.strokeStyle = 'rgba(74,68,58,1)'; x.lineWidth = 22;
       x.beginPath(); x.arc(128, 128, 96, 0, Math.PI * 2); x.stroke();
     } else {
       const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-      gr.addColorStop(0, 'rgba(80,58,20,1)'); gr.addColorStop(0.5, 'rgba(80,58,20,.45)'); gr.addColorStop(1, 'rgba(80,58,20,0)');
+      gr.addColorStop(0, 'rgba(74,68,58,1)'); gr.addColorStop(0.5, 'rgba(80,58,20,.45)'); gr.addColorStop(1, 'rgba(80,58,20,0)');
       x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
     }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;

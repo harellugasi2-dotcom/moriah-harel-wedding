@@ -28,7 +28,7 @@
       start, end,
       title: `החתונה של ${c.bride} & ${c.groom}`,
       location: [v.name, v.hall, v.address].filter(Boolean).join(', '),
-      text: [`${e.chuppahLine || ''}${e.timeNote ? ' – ' + e.timeNote : ''}`, siteUrl].filter(Boolean).join('\n'),
+      text: [e.receptionLine, `${e.chuppahLine || ''}${e.timeNote ? ' – ' + e.timeNote : ''}`, siteUrl].filter(Boolean).join('\n'),
       reminder: `מחר החתונה של ${c.bride} & ${c.groom}`,
       geo: v.lat && v.lng ? `${v.lat};${v.lng}` : '',
     };

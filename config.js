@@ -33,6 +33,7 @@ window.WEDDING_CONFIG = {
     dayLabel: "יום ראשון",
     hebrewDate: "ז׳ באדר א׳ תשפ״ז",
     gregorianDate: "14.02.2027",
+    receptionLine: "קבלת פנים בשעה 19:00",
     chuppahLine: "חופה וקידושין בשעה 20:00 בדיוק",
     timeNote: "נא לדייק",
   },

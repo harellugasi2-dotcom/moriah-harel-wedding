@@ -50,15 +50,14 @@
      כבר מההתחלה, ונחשפת דרך הכנפיים שנפתחות — הכול באותו רגע, יחד.
      רק השמות עולים מתוך המסכה בזמן שהכנף העליונה מתרוממת. */
   function initialState() {
-    $$('.names > span[data-cfg]').forEach(n => { const t = n.textContent; n.textContent = ''; const i = document.createElement('span'); i.className = 'nm-in'; i.textContent = t; n.appendChild(i); });
-    gsap.set('.names .nm-in', { yPercent: 108, letterSpacing: '0.2em' });
+    gsap.set('.names .nm-in', { yPercent: 108 });
     gsap.set('.names .amp', { opacity: 0, scale: 0.7 });
     if (window.Light) Light.intensity = 1;
     if (window.Gyps) Gyps.visible = 1;
   }
   function intro() {
     gsap.timeline()
-      .to('.names .nm-in', { yPercent: 0, letterSpacing: '0.02em', duration: 1.5, ease: 'power3.out', stagger: 0.25 }, 0.35)
+      .to('.names .nm-in', { yPercent: 0, duration: 1.5, ease: 'power3.out', stagger: 0.25 }, 0.35)
       .to('.names .amp', { opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' }, 0.6);
     window.Gyps && Gyps.gust(0, -4);
   }
@@ -122,7 +121,7 @@
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // פרלקסה עדינה לאיורי האקוורל
+    // פרלקסה עדינה לתבליטים שבשוליים
     $$('.wc[data-speed]').forEach(el => {
       const sp = parseFloat(el.dataset.speed) || 0.2;
       gsap.fromTo(el, { y: () => innerHeight * sp * 0.35 }, {

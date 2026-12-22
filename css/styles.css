@@ -2,19 +2,18 @@
    שפה עיצובית — משתנים
    ===================================================================== */
 :root {
-  --paper: #F7F3EB;          /* נייר כותנה שמנת-שנהב חם */
-  --paper-deep: #F2ECE0;
-  --silk: #F4EFE6;
-  --gold: #C8A962;
-  --gold-deep: #A88A45;
-  --gold-soft: rgba(200, 169, 98, .55);
-  --sage: #A5B5A3;
-  --ink: #232924;
-  --ink-soft: rgba(35, 41, 36, .68);
+  --paper: #F1F0ED;          /* נייר פנינה, כמו ההזמנה המודפסת */
+  --paper-deep: #E9E8E4;
+  --silk: #F1F0ED;
+  --gold: #B59A63;
+  --gold-deep: #9A7634;
+  --gold-soft: rgba(181, 154, 99, .55);
+  --ink: #6B5A44;
+  --ink-soft: #7D6A52;
 
   --font-names: 'David Libre', 'Frank Ruhl Libre', 'David', serif;
   --font-display: 'Frank Ruhl Libre', 'David Libre', 'David', 'Times New Roman', serif;
-  --gold-ink: #9E7B32;
+  --gold-ink: #9A7634;
   --font-body: 'Assistant', 'Arial Hebrew', 'Segoe UI', sans-serif;
 
   --lx: .2;        /* מיקום אלומת האור (0 שמאל … 1 ימין), מתעדכן מ-JS */
@@ -29,7 +28,7 @@ html { -webkit-text-size-adjust: 100%; background: var(--paper); overflow-x: cli
 body {
   /* דף נייר כותנה אחד ארוך ורציף, מתחילת האתר ועד סופו */
   background-color: var(--paper);
-  background-image: url("../assets/img/paper-cotton.webp");
+  background-image: url("../assets/img/lx-paper.webp");
   background-size: 640px 640px;
   background-repeat: repeat;
   color: var(--ink);
@@ -97,8 +96,6 @@ body.is-locked { overflow: hidden; height: 100svh; touch-action: none; }
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 .sheen-ring   { -webkit-mask-image: url("../assets/img/ring.webp");       mask-image: url("../assets/img/ring.webp"); }
-.sheen-closed { -webkit-mask-image: url("../assets/img/box-closed.webp"); mask-image: url("../assets/img/box-closed.webp"); }
-.sheen-open   { -webkit-mask-image: url("../assets/img/box-open.webp");   mask-image: url("../assets/img/box-open.webp"); }
 
 /* כפתור השתקה */
 .mute-btn {
@@ -271,7 +268,7 @@ section { position: relative; }
     linear-gradient(105deg, transparent calc(var(--lx) * 100% - 30%), rgba(255, 255, 255, .35) calc(var(--lx) * 100%), transparent calc(var(--lx) * 100% + 30%)),
     rgba(250, 245, 235, .42);
   backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1);
-  border: 1px solid rgba(200, 169, 98, calc(.45 + var(--beam) * .4));
+  border: 1px solid rgba(181, 154, 99, calc(.45 + var(--beam) * .4));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, calc(.5 + var(--beam) * .5)),
     0 calc(8px + var(--beam) * 10px) calc(24px + var(--beam) * 20px) -16px rgba(120, 92, 40, calc(.25 + var(--beam) * .25)),
@@ -315,41 +312,41 @@ section { position: relative; }
   padding: 26px 22px; border-radius: 18px;
   background: rgba(250, 246, 238, .5);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(200, 169, 98, .4);
+  border: 1px solid rgba(181, 154, 99, .4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px -30px rgba(110, 85, 40, .5);
 }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field span { font-size: .95rem; color: var(--ink-soft); letter-spacing: .03em; }
 .field input, .field textarea {
   font: inherit; font-size: 16px; color: var(--ink);
-  padding: 11px 2px 9px; border: 0; border-bottom: 1px solid rgba(168, 138, 69, .5);
+  padding: 11px 2px 9px; border: 0; border-bottom: 1px solid rgba(154, 118, 52, .5);
   background: transparent; border-radius: 0; outline: none; resize: vertical;
 }
-.field textarea { border: 1px solid rgba(168, 138, 69, .4); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, .35); }
+.field textarea { border: 1px solid rgba(154, 118, 52, .4); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, .35); }
 .field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 
 .glass-btn, .ghost-btn {
   font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .03em; cursor: pointer; text-decoration: none; text-align: center;
   padding: 13px 22px; border-radius: 999px; color: var(--ink);
-  border: 1px solid rgba(200, 169, 98, .75);
+  border: 1px solid rgba(181, 154, 99, .75);
   background: linear-gradient(105deg, rgba(255, 250, 236, .5), rgba(240, 226, 190, .55) calc(var(--lx) * 100%), rgba(255, 250, 236, .5));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 8px 20px -14px rgba(120, 92, 40, .6);
   transition: transform .25s, box-shadow .25s;
 }
-.ghost-btn { background: transparent; box-shadow: none; border-color: rgba(168, 138, 69, .45); color: var(--ink-soft); }
+.ghost-btn { background: transparent; box-shadow: none; border-color: rgba(154, 118, 52, .45); color: var(--ink-soft); }
 .glass-btn:hover, .ghost-btn:hover { transform: translateY(-1px); }
 .glass-btn:disabled { opacity: .55; cursor: default; transform: none; }
 .glass-btn:focus-visible, .ghost-btn:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .form-msg { margin: 0; min-height: 1.3em; font-size: 14px; text-align: center; color: var(--gold-deep); }
 .form-msg.err { color: #9A4B3C; }
 
-.tabs { display: flex; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 999px; border: 1px solid rgba(200, 169, 98, .4); background: rgba(250, 246, 238, .45); max-width: 100%; }
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 999px; border: 1px solid rgba(181, 154, 99, .4); background: rgba(250, 246, 238, .45); max-width: 100%; }
 .tabs button {
   font: inherit; font-size: .95rem; padding: 9px 12px; border-radius: 999px; border: 0; cursor: pointer;
   background: transparent; color: var(--ink-soft); white-space: nowrap;
 }
-.tabs button[aria-selected="true"] { background: rgba(255, 252, 244, .95); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(120, 92, 40, .5), inset 0 0 0 1px rgba(200, 169, 98, .5); }
+.tabs button[aria-selected="true"] { background: rgba(255, 252, 244, .95); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(120, 92, 40, .5), inset 0 0 0 1px rgba(181, 154, 99, .5); }
 .pane { display: flex; flex-direction: column; gap: 14px; align-items: center; }
 .pane[hidden] { display: none; }
 .pane .field { align-self: stretch; }
@@ -360,27 +357,27 @@ section { position: relative; }
 .rec { display: flex; align-items: center; gap: 16px; }
 .rec-btn {
   width: 74px; height: 74px; border-radius: 50%; cursor: pointer; padding: 0; display: grid; place-items: center;
-  border: 1px solid rgba(200, 169, 98, .8);
+  border: 1px solid rgba(181, 154, 99, .8);
   background: radial-gradient(circle at 40% 30%, #FFFDF7, #F1E6CE);
   box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(120, 92, 40, .7);
 }
 .rec-btn i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #C8A962, #9C7D3C); transition: border-radius .25s, width .25s, height .25s; }
 .rec-btn.recording i { width: 20px; height: 20px; border-radius: 4px; }
 .rec-btn.recording { animation: recPulse 1.4s ease-in-out infinite; }
-@keyframes recPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 169, 98, .45); } 50% { box-shadow: 0 0 0 12px rgba(200, 169, 98, 0); } }
+@keyframes recPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(181, 154, 99, .45); } 50% { box-shadow: 0 0 0 12px rgba(181, 154, 99, 0); } }
 .rec-time { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; color: var(--ink-soft); min-width: 3.2em; }
 audio { width: 100%; }
 
 .sign-pad {
   width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; touch-action: none; cursor: crosshair;
   background: rgba(255, 253, 247, .75);
-  border: 1px solid rgba(200, 169, 98, .45);
-  box-shadow: inset 0 0 0 6px rgba(255, 253, 247, .6), inset 0 0 0 7px rgba(200, 169, 98, .22);
+  border: 1px solid rgba(181, 154, 99, .45);
+  box-shadow: inset 0 0 0 6px rgba(255, 253, 247, .6), inset 0 0 0 7px rgba(181, 154, 99, .22);
 }
 
 .photos[hidden] { display: none; }
 .qr-card { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.qr-card canvas { width: 180px; height: 180px; border-radius: 10px; background: #fff; padding: 10px; border: 1px solid rgba(200, 169, 98, .5); }
+.qr-card canvas { width: 180px; height: 180px; border-radius: 10px; background: #fff; padding: 10px; border: 1px solid rgba(181, 154, 99, .5); }
 
 /* ---------- סיום ---------- */
 .closing { position: relative; padding: 8svh 20px 16svh; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -415,12 +412,12 @@ main { z-index: auto; }
   content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
   z-index: -4; pointer-events: none;
 }
-.band-1::before { background: #FBF9F5; }
-.band-2::before { background: #F2ECE1; box-shadow: inset 0 10px 20px -12px rgba(45, 38, 28, 0.09); }
-.band-3::before { background: #EAECE6; box-shadow: inset 0 10px 20px -12px rgba(45, 38, 28, 0.09); }
+.band-1::before { background: #FFFFFF; }
+.band-2::before { background: #F9F9F6; box-shadow: inset 0 10px 20px -12px rgba(58, 54, 48, 0.16); }
+.band-3::before { background: #FFFFFF; box-shadow: inset 0 10px 20px -12px rgba(58, 54, 48, 0.16); }
 .paper-grain {
   position: absolute; inset: 0; z-index: -3; pointer-events: none;
-  background: url("../assets/img/paper-cotton.webp") repeat; background-size: 640px 640px;
+  background: url("../assets/img/lx-paper.webp") repeat; background-size: 640px 640px;
   mix-blend-mode: multiply; opacity: 0.28;
 }
 .page > .light-layer { z-index: -2; }
@@ -436,7 +433,7 @@ main { z-index: auto; }
   left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap;
   padding: 11px 22px; border-radius: 999px;
   background: rgba(253, 251, 247, .94);
-  box-shadow: 0 8px 22px -10px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(200, 169, 98, .35);
+  box-shadow: 0 8px 22px -10px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(181, 154, 99, .35);
   font-size: 15px; font-weight: 500; letter-spacing: .08em; color: #3E3A33;
   animation: none;
 }
@@ -459,7 +456,7 @@ main { z-index: auto; }
 .venue-sec .wc-pom-r { right: -10%; top: auto; bottom: 2svh; width: min(30vw, 170px); opacity: .55; }
 .timer-frame { width: auto; aspect-ratio: auto; display: block; }
 .timer { display: flex; direction: ltr; justify-content: center; gap: 0; }
-.timer div { padding: 0 clamp(12px, 4.4vw, 22px); border-right: 1px solid rgba(154, 123, 62, 0.35); }
+.timer div { padding: 0 clamp(12px, 4.4vw, 22px); border-right: 1px solid rgba(154, 118, 52, 0.35); }
 .timer div:last-child { border-right: 0; }
 
 /* קישורים טיפוגרפיים: אייקון קו + טקסט + קו זהב דקיק, בלי קופסה */
@@ -468,7 +465,7 @@ main { z-index: auto; }
   flex: 0 1 auto; min-width: 0; padding: 4px 2px 9px; gap: 8px;
   background: none; border: 0; border-radius: 0; box-shadow: none;
   backdrop-filter: none; -webkit-backdrop-filter: none;
-  border-bottom: 1px solid rgba(168, 138, 69, .75);
+  border-bottom: 1px solid rgba(154, 118, 52, .75);
   font-size: .98rem; font-weight: 400; color: var(--ink);
 }
 .act:hover { transform: translateY(-1px); }
@@ -480,24 +477,24 @@ main { z-index: auto; }
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 .field textarea, .field textarea:focus {
-  border: 0; border-bottom: 1px solid rgba(154, 123, 62, .45); border-radius: 0; background: transparent; padding: 10px 2px;
+  border: 0; border-bottom: 1px solid rgba(154, 118, 52, .45); border-radius: 0; background: transparent; padding: 10px 2px;
 }
-.field input:focus, .field textarea:focus { box-shadow: none; border-bottom-color: #9A7B3E; }
+.field input:focus, .field textarea:focus { box-shadow: none; border-bottom-color: #9A7634; }
 .tabs { border: 0; background: none; padding: 0; gap: clamp(18px, 7vw, 34px); justify-content: center; margin-bottom: 26px; }
 .tabs button {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
   padding: 4px 2px 8px; border-radius: 0; background: none; box-shadow: none;
   border-bottom: 1px solid transparent; font-size: .92rem;
 }
-.tabs button svg { width: 22px; height: 22px; fill: none; stroke: #9A7B3E; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.tabs button[aria-selected="true"] { background: none; box-shadow: none; color: var(--ink); border-bottom-color: #9A7B3E; }
+.tabs button svg { width: 22px; height: 22px; fill: none; stroke: #9A7634; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button[aria-selected="true"] { background: none; box-shadow: none; color: var(--ink); border-bottom-color: #9A7634; }
 .glass-btn, .glass-btn:hover {
   border: 0; color: #FFFDF7; letter-spacing: .06em;
   background: linear-gradient(180deg, #CFB57E, #A98A4B);
   box-shadow: none;
 }
-.ghost-btn { border-color: rgba(154, 123, 62, .45); }
-.sign-pad { border: 0; border-radius: 0; box-shadow: none; background: rgba(255, 255, 255, .32); border-bottom: 1px solid rgba(154, 123, 62, .45); }
+.ghost-btn { border-color: rgba(154, 118, 52, .45); }
+.sign-pad { border: 0; border-radius: 0; box-shadow: none; background: rgba(255, 255, 255, .32); border-bottom: 1px solid rgba(154, 118, 52, .45); }
 
 @media (min-width: 760px) {
   .venue-sec .ring-rest { width: 110px; height: 144px; }
@@ -512,17 +509,17 @@ main { z-index: auto; }
 /* =====================================================================
    גרסה 2 — סבב תיקונים 3: פונטים, עימוד אוורירי, טבעת שהופכת למסגרת
    ===================================================================== */
-:root { --font-names: 'Frank Ruhl Libre', serif; --font-display: 'Frank Ruhl Libre', serif; --font-body: 'Assistant', sans-serif; }
+:root { --font-names: 'Frank Ruhl Libre', serif; --font-display: 'Frank Ruhl Libre', serif; --font-body: 'Frank Ruhl Libre', serif; }
 
 /* השמות והתאריך: Frank Ruhl Libre דק */
 .names, .names > span:not(.amp), .date-big { font-family: 'Frank Ruhl Libre', serif !important; font-weight: 300 !important; }
 .names .amp {
   font-family: 'Cormorant Garamond', serif !important; font-style: italic; font-weight: 400;
-  font-size: 2.2rem; color: #A68646; line-height: 1; margin: .1em 0;
+  font-size: 2.2rem; color: #9A7634; line-height: 1; margin: .1em 0;
 }
 /* כל שאר הטקסטים בהזמנה */
 .bsd, .kicker, .lead, .parents small, .parents span, .date-line, .chuppah-line, .chuppah-line small, .venue, .venue small, .timer-date {
-  font-family: 'Assistant', sans-serif !important; font-weight: 300 !important; letter-spacing: 0.14em;
+  font-family: 'Frank Ruhl Libre', serif !important; font-weight: 300 !important; letter-spacing: 0.14em;
 }
 
 /* עימוד ההזמנה */
@@ -580,7 +577,7 @@ main { z-index: auto; }
 .envelope .flap-liner {
   opacity: 1;
   background: linear-gradient(170deg, rgba(255, 255, 255, .25), rgba(120, 95, 50, .08)),
-              url("../assets/img/paper-cotton.webp") 0 0 / 520px 520px, #ECE3D2;
+              url("../assets/img/lx-paper.webp") 0 0 / 520px 520px, #ECE3D2;
   background-blend-mode: normal, multiply, normal;
 }
 .flap-cast { position: absolute; inset: 0; filter: blur(18px); opacity: 0; pointer-events: none; will-change: transform, opacity; }
@@ -669,3 +666,73 @@ main { z-index: auto; }
 .act.wax-seal svg { width: 26px; height: 26px; }
 .rec-btn.wax-seal { font-size: 14px; }
 .glass-btn.wax-smear { font-size: 16.5px; }
+
+/* =====================================================================
+   סבב 9 — צבעים ואלמנטים מההזמנה המודפסת (לואי ה-16)
+   המבנה, הטקסטים, הגלילה והאנימציות ללא שינוי. מוחלפים רק הנייר (פנינה),
+   הזהב, צבע הטקסט והעיטורים: התבליטים (lx-*) נגזרו מקובץ הדפוס של ההזמנה.
+   ===================================================================== */
+:root { --cw: min(100vw - 14px, 540px); }
+.page { background: var(--paper); }
+.paper-grain { opacity: 1; background-size: 540px 540px; }
+.mute-btn { background: rgba(246, 245, 242, .8); }
+.beam-main::before { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, 0) 100%); }
+.beam-split::before { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .7) 80%, rgba(255, 255, 255, 0) 100%); }
+
+/* ---------- מעטפה ---------- */
+.envelope { background: var(--paper); }
+.flap-photo { background: url("../assets/img/lx-paper.webp") 0 0 / 540px 540px; }
+.env-orn { position: absolute; height: auto; display: block; }
+.envelope .flap-shade { background: rgb(66, 62, 56); }
+.envelope .flap-glow { background: #fff; }
+.envelope .flap-liner { background: linear-gradient(170deg, rgba(255, 255, 255, .3), rgba(80, 76, 70, .1)), url("../assets/img/lx-paper.webp") 0 0 / 540px 540px, #E9E8E4; }
+.flap-cast > i { background: rgba(58, 54, 48, .6); }
+.seal { filter: drop-shadow(0 5px 7px rgba(60, 50, 32, .3)); }
+.seal-hint { font-family: var(--font-body); font-size: 17px; font-weight: 500; letter-spacing: .05em; color: var(--gold-ink); background: rgba(247, 246, 244, .96); border-radius: 2px;
+  box-shadow: 0 8px 20px -10px rgba(60, 55, 45, .4), inset 0 0 0 1px rgba(181, 154, 99, .5), inset 0 0 0 4px #F7F6F4, inset 0 0 0 5px rgba(181, 154, 99, .28); }
+
+/* ---------- מסגרת החרוזים, הסרט והזרים סביב בלוק ההזמנה ---------- */
+.lx-frame { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); bottom: 26px; left: 50%; width: var(--cw); margin-left: calc(var(--cw) / -2); pointer-events: none; z-index: -1; }
+.lx-frame i { position: absolute; left: 0; width: 100%; background-size: 100% 100%; background-repeat: no-repeat; }
+.f-top { top: 0; aspect-ratio: 1080 / 414; background-image: url("../assets/img/lx-frame-top.webp"); }
+.f-bot { bottom: 0; aspect-ratio: 1080 / 245; background-image: url("../assets/img/lx-frame-bottom.webp"); }
+.lx-frame .f-mid { top: calc(var(--cw) * .38333); bottom: calc(var(--cw) * .22685); background: url("../assets/img/lx-frame-mid.webp") 0 0 / 100% auto no-repeat round; }
+.f-mono { position: absolute; left: 50%; bottom: calc(var(--cw) * .22685 * .588); width: 10.2%; height: auto; transform: translate(-50%, 50%); }
+.arch-top { width: 190px; height: calc(var(--cw) * .335 - 50px); margin-bottom: 22px; }   /* המקום של האיור העליון: כאן יושבים הסרט והזרים */
+.date-sec { padding-bottom: calc(var(--cw) * .227 + 62px); }
+
+/* ---------- טקסט ההזמנה ---------- */
+.bsd, .kicker, .lead, .parents small, .parents span, .date-line, .chuppah-line, .chuppah-line small, .venue, .venue small, .timer-date { font-weight: 400 !important; letter-spacing: .05em; }
+.names .nm { display: block; overflow: hidden; padding: 0; line-height: 0; }
+.names .nm-in { display: block; width: auto; }
+.names .nm:first-child .nm-in { height: calc(var(--nh) * .5); }
+.names .nm:last-child .nm-in { height: var(--nh); }
+.names { --nh: clamp(100px, 27vw, 136px); }
+.names .amp { height: calc(var(--nh) * .4); width: auto; margin: calc(var(--nh) * .17) 0 calc(var(--nh) * -.2); }
+.date-big { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; }
+.gold-text { text-shadow: none; }
+.reception { margin-bottom: 2px !important; }
+.timer b, .rec-time { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--gold-ink); }
+.timer-frame .timer b { font-size: clamp(31px, 9vw, 40px); }
+.block-title { font-weight: 500; }
+
+/* ---------- קופסת הטבעת: מוכפלת על הנייר ומעט מצוננת, כדי לשבת בגווני הפנינה ---------- */
+.box-holder { mix-blend-mode: multiply; filter: saturate(.55) brightness(1.05); }
+.box-shadow { background: radial-gradient(closest-side, rgba(74, 70, 62, .36), rgba(74, 70, 62, .11) 60%, transparent); }
+
+/* ---------- תבליטים במקום האיורים שבשוליים ---------- */
+.wc { mix-blend-mode: normal; height: auto; opacity: 1 !important; }
+.venue-sec .wc-arch-l { left: 3%; top: 3%; width: 46px; }
+.venue-sec .wc-arch-r { right: 3%; top: 3%; width: 46px; transform: scaleX(-1); }
+.venue-sec .wc-pom-r { right: auto; left: 50%; margin-left: -85px; bottom: 2svh; width: 170px; }
+.block .wc { top: auto; bottom: -34px; width: 34px; }
+.block .wc-pom-l, .block .wc-pombr-l { left: 8px; }
+.block .wc-flower-r, .block .wc-flower-r2 { right: 8px; }
+.wc-pom-foot { opacity: 1; }
+.block { position: relative; }
+.orn { position: absolute; top: 18px; left: 50%; width: 150px; height: auto; margin-left: -75px; pointer-events: none; }
+
+/* ---------- סיום ---------- */
+.closing-seal { width: 84px; }
+.closing-names { line-height: 0; margin: 14px 0 12px; }
+.closing-names img { width: 210px; height: auto; }

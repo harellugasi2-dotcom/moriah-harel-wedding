@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F7F3EB">
+  <meta name="theme-color" content="#F1F0ED">
   <title>מוריה והראל · הזמנה לחתונה</title>
   <meta name="description" content="מוריה בובי והראל לוגסי מתחתנים · 14.02.2027 · אולמי חצר המלכה">
   <!-- תצוגה מקדימה בוואטסאפ / פייסבוק / טלגרם. הכתובת המלאה מתעדכנת אוטומטית: node tools/set-site-url.js <כתובת> -->
@@ -13,20 +13,17 @@
   <meta property="og:title" content="מוריה והראל מתחתנים">
   <meta property="og:description" content="יום ראשון · 14.02.2027 · אולמי חצר המלכה · לחצו לפתיחת ההזמנה">
   <meta property="og:url" content="https://harellugasi2-dotcom.github.io/moriah-harel-wedding/">
-  <meta property="og:image" content="https://harellugasi2-dotcom.github.io/moriah-harel-wedding/assets/img/og-image.jpg">
-  <meta property="og:image:secure_url" content="https://harellugasi2-dotcom.github.io/moriah-harel-wedding/assets/img/og-image.jpg">
+  <meta property="og:image" content="https://harellugasi2-dotcom.github.io/moriah-harel-wedding/assets/img/og-invitation.jpg">
+  <meta property="og:image:secure_url" content="https://harellugasi2-dotcom.github.io/moriah-harel-wedding/assets/img/og-invitation.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="חותם שעווה זהב M&amp;H על מעטפת נייר">
+  <meta property="og:image:alt" content="ההזמנה של מוריה והראל: נייר פנינה, תבליט בסגנון לואי ה-16 ושמות בזהב">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/img/seal.webp">
-  <link rel="apple-touch-icon" href="assets/img/seal.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400&family=Cormorant+Garamond:ital,wght@1,400&family=Frank+Ruhl+Libre:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/envelope-real.webp">
-  <link rel="preload" as="image" href="assets/img/seal-real.webp">
+  <link rel="icon" href="assets/img/lx-seal.webp">
+  <link rel="apple-touch-icon" href="assets/img/lx-seal.webp">
+  <link rel="preload" as="image" href="assets/img/lx-seal.webp">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="is-locked">
@@ -46,8 +43,8 @@
     <div class="flap-wrap flap-bottom" data-flap="bottom"></div>
     <div class="flap-wrap flap-top" data-flap="top"></div>
     <div class="seal" id="seal">
-      <div class="seal-half seal-a"><img src="assets/img/seal-real.webp" alt=""></div>
-      <div class="seal-half seal-b"><img src="assets/img/seal-real.webp" alt=""></div>
+      <div class="seal-half seal-a"><img src="assets/img/lx-seal.webp" alt=""></div>
+      <div class="seal-half seal-b"><img src="assets/img/lx-seal.webp" alt=""></div>
     </div>
     <p class="seal-hint" id="sealHint">שברו את החותם לפתיחה</p>
   </div>
@@ -78,15 +75,15 @@
   <main id="site">
 
     <!-- ההזמנה -->
-    <!-- בלוק 1: ההזמנה והמשפחות (שנהב-כותנה) -->
+    <!-- בלוק 1: ההזמנה והמשפחות -->
     <div class="band band-1">
+    <!-- מסגרת התבליט של ההזמנה, לאורך כל הבלוק -->
+    <div class="lx-frame" aria-hidden="true"><i class="f-top"></i><i class="f-mid"></i><i class="f-bot"></i><img class="f-mono" src="assets/img/lx-mono.webp" width="760" height="565" alt=""></div>
     <section class="invite" id="invite">
-      <div class="corner c-tr" aria-hidden="true"></div>
-      <div class="corner c-tl" aria-hidden="true"></div>
       <div class="invite-text" id="inviteText">
-        <!-- 1) קשת ירושלמית וענף רימונים, בס"ד ומשפטי הפתיחה -->
+        <!-- 1) הסרט והזרים של ההזמנה, בס"ד ומשפטי הפתיחה -->
         <div class="inv-group">
-          <img class="arch-top" src="assets/img/watercolor-arch.webp" width="484" height="470" alt="">
+          <i class="arch-top" aria-hidden="true"></i>
           <p class="bsd" data-cfg="invitation.topBlessing"></p>
           <p class="kicker" data-cfg="invitation.opening"></p>
           <p class="lead" data-cfg="invitation.inviteLine"></p>
@@ -94,9 +91,9 @@
         <!-- 2) השמות -->
         <div class="inv-group">
           <h1 class="names gold-text">
-            <span data-cfg="couple.brideFull"></span>
-            <span class="amp" aria-hidden="true">&amp;</span>
-            <span data-cfg="couple.groomFull"></span>
+            <span class="nm"><img class="nm-in" src="assets/img/lx-name-bride.webp" alt="מוריה"></span>
+            <img class="amp" src="assets/img/lx-name-amp.webp" alt="&amp;">
+            <span class="nm"><img class="nm-in" src="assets/img/lx-name-groom.webp" alt="הראל"></span>
           </h1>
         </div>
         <!-- 3) ההורים, בסימטריה -->
@@ -115,17 +112,18 @@
     <section class="date-sec" id="dateSec">
       <p class="date-line"><span data-cfg="event.dayLabel"></span><span class="dot">·</span><span data-cfg="event.hebrewDate"></span></p>
       <p class="date-big gold-text" data-cfg="event.gregorianDate"></p>
+      <p class="chuppah-line reception"><span data-cfg="event.receptionLine"></span></p>
       <p class="chuppah-line"><span data-cfg="event.chuppahLine"></span><br><small data-cfg="event.timeNote"></small></p>
       <p class="venue"><span data-cfg="venue.name"></span><span class="dot">·</span><span data-cfg="venue.hall"></span><br><small data-cfg="venue.address"></small></p>
     </section>
     </div>
 
-    <!-- בלוק 2: המקום, הטבעת, הטיימר וכפתורי הניווט (אבן-שמפניה) -->
+    <!-- בלוק 2: הטבעת, הטיימר וכפתורי הניווט -->
     <div class="band band-2">
     <section class="venue-sec" id="actionsSec">
-      <img class="wc wc-arch-l" data-speed="0.3" src="assets/img/wc-arch-a.webp" alt="">
-      <img class="wc wc-arch-r" data-speed="0.2" src="assets/img/wc-arch-b.webp" alt="">
-      <img class="wc wc-pom-r" data-speed="0.25" src="assets/img/wc-pom-branch-a.webp" alt="">
+      <img class="wc wc-arch-l" data-speed="0.3" src="assets/img/lx-drop.webp" width="170" height="709" alt="">
+      <img class="wc wc-arch-r" data-speed="0.2" src="assets/img/lx-drop.webp" width="170" height="709" alt="">
+      <img class="wc wc-pom-r" data-speed="0.25" src="assets/img/lx-laurel.webp" width="760" height="352" alt="">
       <i class="ring-rest" id="ringRest"></i>
       <div class="timer-frame" id="timerFrame">
         <p class="eyebrow">עד החופה</p>
@@ -154,12 +152,13 @@
     </section>
     </div>
 
-    <!-- בלוק 3: בקשת שיר וקיר האיחולים (מרווה-שמנת) -->
+    <!-- בלוק 3: בקשת שיר וקיר האיחולים -->
     <div class="band band-3">
     <!-- בקשת שיר -->
     <section class="block songs" id="songs">
-      <img class="wc wc-pom-l" data-speed="0.25" src="assets/img/wc-pom-a.webp" alt="">
-      <img class="wc wc-flower-r" data-speed="0.12" src="assets/img/wc-flower-c.webp" alt="">
+      <img class="wc wc-pom-l" data-speed="0.25" src="assets/img/lx-drop.webp" width="170" height="709" alt="">
+      <img class="wc wc-flower-r" data-speed="0.12" src="assets/img/lx-drop.webp" width="170" height="709" alt="">
+      <img class="orn" src="assets/img/lx-bow.webp" width="760" height="282" alt="">
       <h2 class="block-title">איזה שיר יגרום לכם לרקוד?</h2>
       <p class="block-sub">שלחו בקשה ל-DJ, ונדאג שהיא תגיע לרחבה</p>
       <form class="form" id="songForm" novalidate>
@@ -174,8 +173,8 @@
 
     <!-- קיר איחולים -->
     <section class="block wishes" id="wishes">
-      <img class="wc wc-pombr-l" data-speed="0.3" src="assets/img/wc-pom-branch-b.webp" alt="">
-      <img class="wc wc-flower-r2" data-speed="0.18" src="assets/img/wc-flower-d.webp" alt="">
+      <img class="wc wc-pombr-l" data-speed="0.3" src="assets/img/lx-drop.webp" width="170" height="709" alt="">
+      <img class="wc wc-flower-r2" data-speed="0.18" src="assets/img/lx-drop.webp" width="170" height="709" alt="">
       <h2 class="block-title">קיר האיחולים</h2>
       <p class="block-sub">השאירו לנו ברכה בקול, בכתב ידכם או במילים</p>
       <div class="tabs" role="tablist">
@@ -227,12 +226,10 @@
     </section>
 
     <footer class="closing">
-      <img class="wc wc-pom-foot" data-speed="0.15" src="assets/img/wc-pom-b.webp" alt="">
-      <img class="closing-seal" src="assets/img/seal.webp" alt="">
-      <p class="closing-names"><span data-cfg="couple.bride"></span> &amp; <span data-cfg="couple.groom"></span></p>
+      <img class="wc wc-pom-foot" data-speed="0.15" src="assets/img/lx-laurel.webp" width="760" height="352" alt="">
+      <img class="closing-seal" src="assets/img/lx-seal.webp" alt="">
+      <p class="closing-names"><img src="assets/img/lx-names.webp" width="1100" height="270" alt="מוריה &amp; הראל"></p>
       <p class="closing-date" data-cfg="event.hebrewDate"></p>
-      <div class="corner c-br" aria-hidden="true"></div>
-      <div class="corner c-bl" aria-hidden="true"></div>
     </footer>
     </div>
   </main>
