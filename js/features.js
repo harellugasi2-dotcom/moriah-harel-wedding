@@ -135,7 +135,7 @@
   }
   function inkStyle(x, y) {
     const g = pctx.createLinearGradient(0, 0, pad.clientWidth, pad.clientHeight);
-    g.addColorStop(0, '#9C7D3C'); g.addColorStop(0.5, '#C8A962'); g.addColorStop(1, '#8E7234');
+    g.addColorStop(0, '#9A7634'); g.addColorStop(0.5, '#C29A4A'); g.addColorStop(1, '#8A672A');
     return g;
   }
   function draw() {
@@ -151,7 +151,7 @@
       const w = Math.max(1.1, Math.min(3.4, 3.6 - v * 1.4));
       lastW = lastW * 0.6 + w * 0.4;
       pctx.strokeStyle = inkStyle(); pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.lineWidth = lastW;
-      pctx.shadowColor = 'rgba(120, 92, 40, .25)'; pctx.shadowBlur = 1.2;
+      pctx.shadowColor = 'rgba(110, 80, 30, .22)'; pctx.shadowBlur = 1.2;
       pctx.beginPath(); pctx.moveTo(last.x, last.y); pctx.lineTo(p.x, p.y); pctx.stroke();
       last = p; drawn = true;
     });
@@ -165,7 +165,7 @@
       try {
         // רקע שמנת כדי שהקובץ ייראה טוב גם מחוץ לאתר
         const out = document.createElement('canvas'); out.width = pad.width; out.height = pad.height;
-        const o = out.getContext('2d'); o.fillStyle = '#FBF8F1'; o.fillRect(0, 0, out.width, out.height); o.drawImage(pad, 0, 0);
+        const o = out.getContext('2d'); o.fillStyle = '#F6F5F2'; o.fillRect(0, 0, out.width, out.height); o.drawImage(pad, 0, 0);
         const data = out.toDataURL('image/png').split(',')[1];
         const r = await send({ type: 'wish', kind: 'drawing', name, mime: 'image/png', file: data });
         say(wishMsg(), 'החתימה נשמרה. תודה' + previewNote(r));
@@ -205,7 +205,7 @@
     const qr = qrcode(0, 'M'); qr.addData(album); qr.make();
     const c = $('#qrCanvas'), g = c.getContext('2d'), n = qr.getModuleCount();
     const cell = Math.floor(c.width / (n + 8)), off = Math.floor((c.width - cell * n) / 2);
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#232924';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#6B5A44';
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect(off + k * cell, off + r * cell, cell, cell);
     $('#qrDownload').addEventListener('click', () => {
       const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'qr-album.png';

@@ -18,6 +18,7 @@
     $$('[data-cfg]').forEach(n => { const v = get(cfg, n.getAttribute('data-cfg')); if (v != null) n.textContent = v; });
     const parents = (cfg.invitation && cfg.invitation.parents) || [];
     $('#parents').innerHTML = parents.map(p => `<div><small>${esc(p.label)}</small><span>${esc(p.names)}</span></div>`).join('');
+    $('#dateBig').textContent = (get(cfg, 'event.gregorianDate') || '').split('.').join(' · ');
     const c = cfg.couple || {};
     document.title = `${c.bride} & ${c.groom} · הזמנה לחתונה`;
 
@@ -48,18 +49,15 @@
   /* ---------- פתיחה ----------
      ההזמנה כולה (רקע, אור, גיבסניות, איורים וטקסט) מוכנה מאחורי המעטפה
      כבר מההתחלה, ונחשפת דרך הכנפיים שנפתחות — הכול באותו רגע, יחד.
-     רק השמות עולים מתוך המסכה בזמן שהכנף העליונה מתרוממת. */
+     רק השמות נכתבים בזהב מימין לשמאל בזמן שהכנף העליונה מתרוממת. */
   function initialState() {
-    $$('.names > span[data-cfg]').forEach(n => { const t = n.textContent; n.textContent = ''; const i = document.createElement('span'); i.className = 'nm-in'; i.textContent = t; n.appendChild(i); });
-    gsap.set('.names .nm-in', { yPercent: 108, letterSpacing: '0.2em' });
-    gsap.set('.names .amp', { opacity: 0, scale: 0.7 });
+    gsap.set('#namesImg', { clipPath: 'inset(-5% 0% -5% 100%)' });
     if (window.Light) Light.intensity = 1;
     if (window.Gyps) Gyps.visible = 1;
   }
   function intro() {
     gsap.timeline()
-      .to('.names .nm-in', { yPercent: 0, letterSpacing: '0.02em', duration: 1.5, ease: 'power3.out', stagger: 0.25 }, 0.35)
-      .to('.names .amp', { opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' }, 0.6);
+      .to('#namesImg', { clipPath: 'inset(-5% 0% -5% 0%)', duration: 2.4, ease: 'power2.inOut' }, 0.6);
     window.Gyps && Gyps.gust(0, -4);
   }
 
@@ -110,6 +108,7 @@
     // מהמרכז כלפי מטה ובאותו זמן נפתחת (רצף פריימים מצולם), עד שהיא נוחתת במקומה פתוחה לגמרי
     M.vy0 = 0.36; M.vy1 = 0.48;                               // גובה הקופסה במסך: התחלה ונחיתה
     M.land = Math.max(vh * 0.3, M.box.cy - vh * M.vy1);
+    M.clear = clamp(1 - vh * 0.34 / M.land, 0.3, 0.85);
     M.d0 = M.land + vh * 0.12;                                // הטבעת יוצאת, הקופסה עוזבת
     M.d1 = Math.max(M.d0 + vh * 0.4, M.rest.cy - vh * 0.5);   // הטבעת מגיעה למקומה כשהוא במרכז המסך
     M.m0 = Math.max(M.d1 - vh * 0.1, M.timer.cy - vh * 1.12); // הטבעת מתחילה להתרחב למסגרת
@@ -121,15 +120,6 @@
   function buildScroll() {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
-
-    // פרלקסה עדינה לאיורי האקוורל
-    $$('.wc[data-speed]').forEach(el => {
-      const sp = parseFloat(el.dataset.speed) || 0.2;
-      gsap.fromTo(el, { y: () => innerHeight * sp * 0.35 }, {
-        y: () => -innerHeight * sp * 0.35, ease: 'none',
-        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
-      });
-    });
 
     stage = $('.stage');
     holder = $('#boxHolder');
@@ -215,16 +205,16 @@
     boxP += (pT - boxP) * kS;
     if (Math.abs(pT - boxP) < 1e-4) boxP = pT;
     const p = boxP;
-    const open = smooth(0.12, 0.96, p);                     // נפתחת לאורך כל הירידה
+    const open = smooth(0.3, 0.98, p);                      // נפתחת לאורך הירידה
     const d = clamp((top - M.d0) / (M.d1 - M.d0));          // יציאה
-    const focus = smooth(0, 0.9, p);
+    const focus = smooth(M.clear, 0.98, p);                 // חדה ומלאה רק אחרי שטקסט ההזמנה פינה את המקום
     const blur = 8 * (1 - focus);                           // blur(8px) → blur(0)
     const scale = lerp(0.78, 1, focus);                     // 0.78 → 1
     const k = smooth(0.3, 1, d);
     const bx = B.cx + easeIn(k) * (vw * 0.5 + B.w);
     const by = (top < M.land ? top + lerp(M.vy0, M.vy1, ease(clamp(top / M.land))) * vh : B.cy) - Math.sin(k * Math.PI) * vh * 0.03;
     const rot = 9 * easeIn(k);
-    const bop = lerp(0.22, 1, focus) * (1 - smooth(0.55, 1, d));   // 0.22 → 1
+    const bop = lerp(0.13, 1, focus) * (1 - smooth(0.55, 1, d));   // 0.13 → 1
     const boxVisible = bop > 0.003 && by - top > -B.h && by - top < vh + B.h;
     setS(holder, 'opacity', boxVisible ? bop.toFixed(3) : '0');
     if (boxVisible) {

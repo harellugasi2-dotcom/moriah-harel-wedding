@@ -31,15 +31,15 @@
     const c = makeSprite(img, px, 5, flip);
     const g = c.getContext('2d');
     g.globalCompositeOperation = 'source-in';
-    g.fillStyle = 'rgb(92,70,34)'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = 'rgb(84,80,74)'; g.fillRect(0, 0, c.width, c.height);
     return c;
   }
 
-  // הגיבסניות מוגבלות ל-15% השוליים מכל צד — אזור הטקסט נשאר נקי לגמרי
-  const BAND = 0.15;
-  let mask = null;
+  // הגיבסניות מוגבלות לשוליים הצרים (8.5% בטלפון, 11% במחשב) מכל צד — אזור הטקסט נשאר נקי לגמרי
+  const BAND = innerWidth < 700 ? 0.085 : 0.11;
+  let mask = null, n = 0;
   function edgeX(f) {
-    f.side = Math.random() < 0.5 ? 0 : 1;
+    if (f.side == null) f.side = (n++) % 2;   // לסירוגין: ימין, שמאל
     const d = Math.pow(Math.random(), 1.4) * W * BAND * 0.55;
     return f.side ? W - d : d;
   }
@@ -49,12 +49,12 @@
     else { if (f.x > lim) { f.x = lim; f.vx = -Math.abs(f.vx) * 0.3; } if (f.x < -f.size * 0.35) f.x = -f.size * 0.35; }
   }
 
-  function spawn(f, initial) {
+  function spawn(f, initial, k, count) {
     f.depth = rand(0.35, 1);                     // עומק: קרוב = גדול, מהיר וחד
-    f.size = (W < 700 ? 104 : 160) * (0.55 + f.depth * 0.75);
+    f.size = (W < 700 ? 92 : 140) * (0.55 + f.depth * 0.75);
     f.sprite = sprites[Math.floor(Math.random() * sprites.length)][f.depth < 0.55 ? 1 : 0];
     f.x = edgeX(f);
-    f.y = initial ? rand(-0.1, 1.1) * H : (f.vy < 0 ? H + f.size : -f.size);
+    f.y = initial ? (k + rand(0.25, 0.75)) / count * H : (f.vy < 0 ? H + f.size : -f.size);
     f.vx = rand(-0.1, 0.1); f.vy = f.vy || 0;
     f.rot = rand(-0.9, 0.9); f.vr = 0;
     f.phase = rand(0, Math.PI * 2);
@@ -66,7 +66,7 @@
     canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    // מסכה רכה: מלא בשוליים, נמוג לאפס בגבול ה-15%
+    // מסכה רכה: מלא בשוליים, נמוג לאפס בגבול הרצועה
     const b = W * BAND;
     mask = ctx.createLinearGradient(0, 0, W, 0);
     mask.addColorStop(0, 'rgba(0,0,0,1)');
@@ -82,15 +82,15 @@
     ctx = canvas.getContext('2d');
     resize();
     // ענפי גיבסניות מצולמים (שני ענפים שונים, כל אחד גם בהיפוך) — חד וקרוב, ומטושטש ורחוק
-    const srcs = ['assets/img/gyps-photo-1.webp', 'assets/img/gyps-photo-2.webp'];
+    const srcs = ['assets/img/gyps-pearl-1.webp', 'assets/img/gyps-pearl-2.webp'];
     let loaded = 0;
     srcs.forEach(src => {
       const img = new Image();
       img.onload = () => {
         for (let i = 0; i < 2; i++) { const sh = makeShadow(img, 160, i); sprites.push([makeSprite(img, 300, 0, i), makeSprite(img, 220, 2.2, i)].map(sp => (sp.shadow = sh, sp))); }
         if (++loaded === srcs.length) {
-          const count = W < 700 ? 10 : 16;
-          for (let k = 0; k < count; k++) { const f = {}; spawn(f, true); flowers.push(f); }
+          const count = W < 700 ? 3 : 5;               // ענפים בודדים בלבד, כמו נגיעה על הנייר
+          for (let k = 0; k < count; k++) { const f = {}; spawn(f, true, k, count); flowers.push(f); }
         }
       };
       img.src = src;

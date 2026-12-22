@@ -1,6 +1,6 @@
 /* =====================================================================
    envelope.js — מעטפת הסטודיו וחותם השעווה, בהתנהגות פיזיקלית
-   - הצילום (envelope-real) נחתך לארבע כנפיים; כל כנף בנויה משני מקטעים
+   - ארבע כנפי נייר פנינה עם שולי חרוזים, סרט וזרים בתבליט מתוך ההזמנה; כל כנף בנויה משני מקטעים
      (בסיס וקצה) עם ציר ביניהם, כך שהנייר מתכופף כשמושכים אותו.
    - ה"יד" מושכת את קצה הכנף, והבסיס עוקב אחריו בקפיץ מרוסן: הנייר מתקמר,
      משתחרר ונוחת שטוח מחוץ למסך. הכנפיים נפתחות לכיוון הצופה, לפי סדר
@@ -11,10 +11,7 @@
    - ההזמנה כבר מוכנה מאחורי המעטפה ונחשפת דרך הכנפיים שנפתחות.
    ===================================================================== */
 (function () {
-  const PHOTO = 'assets/img/envelope-real.webp';
-  const SEAL_IMG = 'assets/img/seal-real.webp';
-  const IW = 1344, IH = 1800;
-  const SEAL = { cx: 0.4997, cy: 0.5019, w: 0.3231 };
+  const SEAL_IMG = 'assets/img/lx-seal.webp';
   const SPLIT = 0.56;                              // מיקום הקיפול בין הבסיס לקצה
   const L = [0, -0.55, 0.835];                     // כיוון האור: מלמעלה ומעט מלפנים
   let opened = false, G = null;
@@ -24,13 +21,47 @@
   const lerpP = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   function el(cls, parent, tag) { const d = document.createElement(tag || 'i'); if (cls) d.className = cls; parent && parent.appendChild(d); return d; }
 
+  /* ---------------- תבליט הכנף ----------------
+     קו כפול וחרוזים לאורך הקיפולים, ועיטור מההזמנה במרכז הכנף.
+     הכנפיים הצדדיות מונחות מתחת, ולכן מקבלות את צל הכנפיים שמעליהן. */
+  function decorate(photo, name, g) {
+    const { W, H, cx, cy } = g;
+    const E = { top: [[0, 0], [W, 0]], bottom: [[0, H], [W, H]], left: [[0, 0], [0, H]], right: [[W, 0], [W, H]] }[name];
+    const line = (o, attrs) => {
+      // קו מקביל לשולי הכנף, במרחק o פנימה
+      const dy = name === 'top' ? -1 : name === 'bottom' ? 1 : 0, dx = name === 'left' ? -1 : name === 'right' ? 1 : 0;
+      const L2 = Math.hypot(cx, cy), k = dy ? o * L2 / cx : o * L2 / cy;
+      return `<polyline points="${E[0][0] + dx * k},${E[0][1] + dy * k} ${cx + dx * k},${cy + dy * k} ${E[1][0] + dx * k},${E[1][1] + dy * k}" fill="none" ${attrs}/>`;
+    };
+    const ridge = o => line(o + 1, 'stroke="#544F48" stroke-opacity=".34" stroke-width="1.3"') + line(o - 0.4, 'stroke="#fff" stroke-width="1.5"');
+    let svg = '';
+    if (name === 'top' || name === 'bottom') {
+      const dots = 'stroke-linecap="round" stroke-dasharray="0 8.5"';
+      svg = line(0, 'stroke="#fff" stroke-width="3"') + ridge(9) + ridge(25)
+        + `<g transform="translate(1.1 1.5)">${line(17, dots + ' stroke="#544F48" stroke-opacity=".36" stroke-width="6.4"')}</g>`
+        + line(17, dots + ' stroke="#F3F2EF" stroke-width="6.2"')
+        + `<g transform="translate(-.9 -1.1)">${line(17, dots + ' stroke="#fff" stroke-width="3"')}</g>`;
+    } else {
+      svg = `<g style="filter:blur(9px)">${line(0, 'stroke="#4A463F" stroke-opacity=".34" stroke-width="22"')}</g><g style="filter:blur(2px)">${line(0, 'stroke="#4A463F" stroke-opacity=".3" stroke-width="4"')}</g>`;
+    }
+    photo.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+    const orn = (src, w, x, y, flip) => {
+      const im = el('env-orn', photo, 'img'); im.src = 'assets/img/' + src; im.alt = '';
+      Object.assign(im.style, { width: w + 'px', left: x + 'px', top: y + 'px', transform: `translate(-50%,-50%)${flip ? ' scaleX(-1)' : ''}` });
+    };
+    const u = Math.min(W, H * 0.62);
+    if (name === 'top') orn('lx-bow.webp', u * 0.5, cx, H * 0.125);
+    if (name === 'bottom') orn('lx-laurel.webp', u * 0.42, cx, H * 0.885);
+    if (name === 'left') orn('lx-drop.webp', u * 0.1, W * 0.09, cy);
+    if (name === 'right') orn('lx-drop.webp', u * 0.1, W * 0.91, cy, true);
+  }
+
   /* ---------------- בנייה ---------------- */
   function build() {
     const env = document.getElementById('envelope');
     const W = innerWidth, H = Math.max(innerHeight, document.documentElement.clientHeight);
-    const s = Math.max(W / IW, H / IH);
-    const dw = IW * s, dh = IH * s, ox = (W - dw) / 2, oy = (H - dh) / 2;
-    const cx = ox + SEAL.cx * dw, cy = oy + SEAL.cy * dh;
+    const cx = W / 2, cy = H / 2;
+    const sw = clamp(Math.min(W * 0.5, H * 0.32), 150, 240);
     const C = [cx, cy];
     env.style.perspective = Math.max(1600, 2.2 * Math.max(W, H)) + 'px';
     // ציר הסיבוב, כיוון הפתיחה (לכיוון הצופה) ומיקום הקיפול
@@ -62,9 +93,7 @@
         const cp = poly(pts);
         const front = el('flap-face flap-front', seg, 'div');
         const photo = el('flap-photo', front);
-        photo.style.backgroundImage = `url("${PHOTO}")`;
-        photo.style.backgroundSize = `${dw.toFixed(1)}px ${dh.toFixed(1)}px`;
-        photo.style.backgroundPosition = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+        decorate(photo, name, geo);
         const shade = el('flap-shade', front), glow = el('flap-glow', front);
         const back = el('flap-face flap-back', seg, 'div');
         const liner = el('flap-liner', back);
@@ -75,12 +104,10 @@
       geo.flaps[name] = { ...d, wrap, cast, segs, len: Math.hypot(C[0] - (d.A[0] + d.B[0]) / 2, C[1] - (d.A[1] + d.B[1]) / 2),
         h: 0, a: 0, v: 0, lastCast: '' };
     });
-    // החותם בגודלו ובמקומו האמיתי בצילום
     const seal = document.getElementById('seal');
-    const sw = SEAL.w * dw;
     seal.style.width = sw + 'px'; seal.style.height = sw + 'px';
     seal.style.left = cx + 'px'; seal.style.top = cy + 'px';
-    document.getElementById('sealHint').style.top = (cy + sw * 0.42 + 22) + 'px';
+    document.getElementById('sealHint').style.top = (cy + sw * 0.5 + 20) + 'px';
     geo.sw = sw;
     G = geo;
   }
