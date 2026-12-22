@@ -4,15 +4,16 @@ PRODID:-//Wedding Invitation//HE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:wedding-20270214T170000Z@invitation
-DTSTAMP:20261222T135453Z
-DTSTART:20270214T170000Z
+UID:wedding-20270214T180000Z@invitation
+DTSTAMP:20261222T143222Z
+DTSTART:20270214T180000Z
 DTEND:20270214T223000Z
 SUMMARY:החתונה של מוריה & הראל
 LOCATION:אולמי חצר המלכה\, אולם גן הארמון\, רחו
  ב אדום 2\, צומת כנות
-DESCRIPTION:קבלת פנים 19:00 · חופה וקידושין 20:00 בד
- יוק\nhttps://harellugasi2-dotcom.github.io/moriah-harel-wedding/
+DESCRIPTION:קבלת פנים בשעה 19:00\nחופה וקידושין ב
+ שעה 20:00 בדיוק – נא לדייק\nhttps://harellugasi2-dotcom.g
+ ithub.io/moriah-harel-wedding/
 GEO:31.80008;34.76136
 BEGIN:VALARM
 TRIGGER:-P1D

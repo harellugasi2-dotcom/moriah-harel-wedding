@@ -268,7 +268,7 @@ section { position: relative; }
     linear-gradient(105deg, transparent calc(var(--lx) * 100% - 30%), rgba(255, 255, 255, .35) calc(var(--lx) * 100%), transparent calc(var(--lx) * 100% + 30%)),
     rgba(250, 245, 235, .42);
   backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1);
-  border: 1px solid rgba(200, 169, 98, calc(.45 + var(--beam) * .4));
+  border: 1px solid rgba(181, 154, 99, calc(.45 + var(--beam) * .4));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, calc(.5 + var(--beam) * .5)),
     0 calc(8px + var(--beam) * 10px) calc(24px + var(--beam) * 20px) -16px rgba(120, 92, 40, calc(.25 + var(--beam) * .25)),
@@ -312,41 +312,41 @@ section { position: relative; }
   padding: 26px 22px; border-radius: 18px;
   background: rgba(250, 246, 238, .5);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(200, 169, 98, .4);
+  border: 1px solid rgba(181, 154, 99, .4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px -30px rgba(110, 85, 40, .5);
 }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field span { font-size: .95rem; color: var(--ink-soft); letter-spacing: .03em; }
 .field input, .field textarea {
   font: inherit; font-size: 16px; color: var(--ink);
-  padding: 11px 2px 9px; border: 0; border-bottom: 1px solid rgba(168, 138, 69, .5);
+  padding: 11px 2px 9px; border: 0; border-bottom: 1px solid rgba(154, 118, 52, .5);
   background: transparent; border-radius: 0; outline: none; resize: vertical;
 }
-.field textarea { border: 1px solid rgba(168, 138, 69, .4); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, .35); }
+.field textarea { border: 1px solid rgba(154, 118, 52, .4); border-radius: 10px; padding: 10px 12px; background: rgba(255, 255, 255, .35); }
 .field input:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 
 .glass-btn, .ghost-btn {
   font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .03em; cursor: pointer; text-decoration: none; text-align: center;
   padding: 13px 22px; border-radius: 999px; color: var(--ink);
-  border: 1px solid rgba(200, 169, 98, .75);
+  border: 1px solid rgba(181, 154, 99, .75);
   background: linear-gradient(105deg, rgba(255, 250, 236, .5), rgba(240, 226, 190, .55) calc(var(--lx) * 100%), rgba(255, 250, 236, .5));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 8px 20px -14px rgba(120, 92, 40, .6);
   transition: transform .25s, box-shadow .25s;
 }
-.ghost-btn { background: transparent; box-shadow: none; border-color: rgba(168, 138, 69, .45); color: var(--ink-soft); }
+.ghost-btn { background: transparent; box-shadow: none; border-color: rgba(154, 118, 52, .45); color: var(--ink-soft); }
 .glass-btn:hover, .ghost-btn:hover { transform: translateY(-1px); }
 .glass-btn:disabled { opacity: .55; cursor: default; transform: none; }
 .glass-btn:focus-visible, .ghost-btn:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .form-msg { margin: 0; min-height: 1.3em; font-size: 14px; text-align: center; color: var(--gold-deep); }
 .form-msg.err { color: #9A4B3C; }
 
-.tabs { display: flex; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 999px; border: 1px solid rgba(200, 169, 98, .4); background: rgba(250, 246, 238, .45); max-width: 100%; }
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 999px; border: 1px solid rgba(181, 154, 99, .4); background: rgba(250, 246, 238, .45); max-width: 100%; }
 .tabs button {
   font: inherit; font-size: .95rem; padding: 9px 12px; border-radius: 999px; border: 0; cursor: pointer;
   background: transparent; color: var(--ink-soft); white-space: nowrap;
 }
-.tabs button[aria-selected="true"] { background: rgba(255, 252, 244, .95); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(120, 92, 40, .5), inset 0 0 0 1px rgba(200, 169, 98, .5); }
+.tabs button[aria-selected="true"] { background: rgba(255, 252, 244, .95); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(120, 92, 40, .5), inset 0 0 0 1px rgba(181, 154, 99, .5); }
 .pane { display: flex; flex-direction: column; gap: 14px; align-items: center; }
 .pane[hidden] { display: none; }
 .pane .field { align-self: stretch; }
@@ -357,27 +357,27 @@ section { position: relative; }
 .rec { display: flex; align-items: center; gap: 16px; }
 .rec-btn {
   width: 74px; height: 74px; border-radius: 50%; cursor: pointer; padding: 0; display: grid; place-items: center;
-  border: 1px solid rgba(200, 169, 98, .8);
+  border: 1px solid rgba(181, 154, 99, .8);
   background: radial-gradient(circle at 40% 30%, #FFFDF7, #F1E6CE);
   box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(120, 92, 40, .7);
 }
 .rec-btn i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #C8A962, #9C7D3C); transition: border-radius .25s, width .25s, height .25s; }
 .rec-btn.recording i { width: 20px; height: 20px; border-radius: 4px; }
 .rec-btn.recording { animation: recPulse 1.4s ease-in-out infinite; }
-@keyframes recPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 169, 98, .45); } 50% { box-shadow: 0 0 0 12px rgba(200, 169, 98, 0); } }
+@keyframes recPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(181, 154, 99, .45); } 50% { box-shadow: 0 0 0 12px rgba(181, 154, 99, 0); } }
 .rec-time { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; color: var(--ink-soft); min-width: 3.2em; }
 audio { width: 100%; }
 
 .sign-pad {
   width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; touch-action: none; cursor: crosshair;
   background: rgba(255, 253, 247, .75);
-  border: 1px solid rgba(200, 169, 98, .45);
-  box-shadow: inset 0 0 0 6px rgba(255, 253, 247, .6), inset 0 0 0 7px rgba(200, 169, 98, .22);
+  border: 1px solid rgba(181, 154, 99, .45);
+  box-shadow: inset 0 0 0 6px rgba(255, 253, 247, .6), inset 0 0 0 7px rgba(181, 154, 99, .22);
 }
 
 .photos[hidden] { display: none; }
 .qr-card { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.qr-card canvas { width: 180px; height: 180px; border-radius: 10px; background: #fff; padding: 10px; border: 1px solid rgba(200, 169, 98, .5); }
+.qr-card canvas { width: 180px; height: 180px; border-radius: 10px; background: #fff; padding: 10px; border: 1px solid rgba(181, 154, 99, .5); }
 
 /* ---------- סיום ---------- */
 .closing { position: relative; padding: 8svh 20px 16svh; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -412,9 +412,9 @@ main { z-index: auto; }
   content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
   z-index: -4; pointer-events: none;
 }
-.band-1::before { background: #FBF9F5; }
-.band-2::before { background: #F2ECE1; box-shadow: inset 0 10px 20px -12px rgba(45, 38, 28, 0.09); }
-.band-3::before { background: #EAECE6; box-shadow: inset 0 10px 20px -12px rgba(45, 38, 28, 0.09); }
+.band-1::before { background: #FFFFFF; }
+.band-2::before { background: #F9F9F6; box-shadow: inset 0 10px 20px -12px rgba(58, 54, 48, 0.16); }
+.band-3::before { background: #FFFFFF; box-shadow: inset 0 10px 20px -12px rgba(58, 54, 48, 0.16); }
 .paper-grain {
   position: absolute; inset: 0; z-index: -3; pointer-events: none;
   background: url("../assets/img/lx-paper.webp") repeat; background-size: 640px 640px;
@@ -433,7 +433,7 @@ main { z-index: auto; }
   left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap;
   padding: 11px 22px; border-radius: 999px;
   background: rgba(253, 251, 247, .94);
-  box-shadow: 0 8px 22px -10px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(200, 169, 98, .35);
+  box-shadow: 0 8px 22px -10px rgba(60, 45, 20, .35), inset 0 0 0 1px rgba(181, 154, 99, .35);
   font-size: 15px; font-weight: 500; letter-spacing: .08em; color: #3E3A33;
   animation: none;
 }
@@ -456,7 +456,7 @@ main { z-index: auto; }
 .venue-sec .wc-pom-r { right: -10%; top: auto; bottom: 2svh; width: min(30vw, 170px); opacity: .55; }
 .timer-frame { width: auto; aspect-ratio: auto; display: block; }
 .timer { display: flex; direction: ltr; justify-content: center; gap: 0; }
-.timer div { padding: 0 clamp(12px, 4.4vw, 22px); border-right: 1px solid rgba(154, 123, 62, 0.35); }
+.timer div { padding: 0 clamp(12px, 4.4vw, 22px); border-right: 1px solid rgba(154, 118, 52, 0.35); }
 .timer div:last-child { border-right: 0; }
 
 /* קישורים טיפוגרפיים: אייקון קו + טקסט + קו זהב דקיק, בלי קופסה */
@@ -465,7 +465,7 @@ main { z-index: auto; }
   flex: 0 1 auto; min-width: 0; padding: 4px 2px 9px; gap: 8px;
   background: none; border: 0; border-radius: 0; box-shadow: none;
   backdrop-filter: none; -webkit-backdrop-filter: none;
-  border-bottom: 1px solid rgba(168, 138, 69, .75);
+  border-bottom: 1px solid rgba(154, 118, 52, .75);
   font-size: .98rem; font-weight: 400; color: var(--ink);
 }
 .act:hover { transform: translateY(-1px); }
@@ -477,24 +477,24 @@ main { z-index: auto; }
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 .field textarea, .field textarea:focus {
-  border: 0; border-bottom: 1px solid rgba(154, 123, 62, .45); border-radius: 0; background: transparent; padding: 10px 2px;
+  border: 0; border-bottom: 1px solid rgba(154, 118, 52, .45); border-radius: 0; background: transparent; padding: 10px 2px;
 }
-.field input:focus, .field textarea:focus { box-shadow: none; border-bottom-color: #9A7B3E; }
+.field input:focus, .field textarea:focus { box-shadow: none; border-bottom-color: #9A7634; }
 .tabs { border: 0; background: none; padding: 0; gap: clamp(18px, 7vw, 34px); justify-content: center; margin-bottom: 26px; }
 .tabs button {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
   padding: 4px 2px 8px; border-radius: 0; background: none; box-shadow: none;
   border-bottom: 1px solid transparent; font-size: .92rem;
 }
-.tabs button svg { width: 22px; height: 22px; fill: none; stroke: #9A7B3E; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.tabs button[aria-selected="true"] { background: none; box-shadow: none; color: var(--ink); border-bottom-color: #9A7B3E; }
+.tabs button svg { width: 22px; height: 22px; fill: none; stroke: #9A7634; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button[aria-selected="true"] { background: none; box-shadow: none; color: var(--ink); border-bottom-color: #9A7634; }
 .glass-btn, .glass-btn:hover {
   border: 0; color: #FFFDF7; letter-spacing: .06em;
   background: linear-gradient(180deg, #CFB57E, #A98A4B);
   box-shadow: none;
 }
-.ghost-btn { border-color: rgba(154, 123, 62, .45); }
-.sign-pad { border: 0; border-radius: 0; box-shadow: none; background: rgba(255, 255, 255, .32); border-bottom: 1px solid rgba(154, 123, 62, .45); }
+.ghost-btn { border-color: rgba(154, 118, 52, .45); }
+.sign-pad { border: 0; border-radius: 0; box-shadow: none; background: rgba(255, 255, 255, .32); border-bottom: 1px solid rgba(154, 118, 52, .45); }
 
 @media (min-width: 760px) {
   .venue-sec .ring-rest { width: 110px; height: 144px; }
@@ -515,11 +515,11 @@ main { z-index: auto; }
 .names, .names > span:not(.amp), .date-big { font-family: 'Frank Ruhl Libre', serif !important; font-weight: 300 !important; }
 .names .amp {
   font-family: 'Cormorant Garamond', serif !important; font-style: italic; font-weight: 400;
-  font-size: 2.2rem; color: #A68646; line-height: 1; margin: .1em 0;
+  font-size: 2.2rem; color: #9A7634; line-height: 1; margin: .1em 0;
 }
 /* כל שאר הטקסטים בהזמנה */
 .bsd, .kicker, .lead, .parents small, .parents span, .date-line, .chuppah-line, .chuppah-line small, .venue, .venue small, .timer-date {
-  font-family: 'Assistant', sans-serif !important; font-weight: 300 !important; letter-spacing: 0.14em;
+  font-family: 'Frank Ruhl Libre', serif !important; font-weight: 300 !important; letter-spacing: 0.14em;
 }
 
 /* עימוד ההזמנה */
@@ -594,6 +594,55 @@ main { z-index: auto; }
 .wax-dust { position: absolute; z-index: 13; width: 2px; height: 2px; border-radius: 50%; background: rgba(176, 146, 92, .85); pointer-events: none; }
 .seal.breathe { animation: none; }
 
+/* ---------- סבב 6: כפתורי שעווה מצולמים ----------
+   חותם שעווה נוטף (יומן, ניווט, הקלטה) ומריחת שעווה (שליחה). המילה והאייקון
+   מובלטים מהשעווה בלבן: צל כהה מתחת, הבהרה דקה מעל, קו מעט עבה. */
+.wax-seal, .wax-smear { position: relative; isolation: isolate; }
+.wax-seal::before, .wax-smear::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background-repeat: no-repeat; }
+.wax-seal::before {
+  left: -7%; right: -7%; top: -8%; aspect-ratio: 420 / 618;
+  background-image: url("../assets/img/wax-drip.webp"); background-size: 100% 100%;
+  filter: drop-shadow(0 5px 6px rgba(70, 52, 20, .26)) drop-shadow(0 1px 1.5px rgba(70, 52, 20, .32));
+}
+.wax-smear::before {
+  inset: -22% -12%;
+  background-image: url("../assets/img/wax-smear.webp"); background-size: 100% 100%;
+  filter: drop-shadow(0 4px 5px rgba(70, 48, 12, .28));
+}
+.wax-seal, .wax-smear,
+.glass-btn.wax-smear, .glass-btn.wax-smear:hover, .glass-btn.wax-smear:active {
+  /* הטבעה בשעווה: אותו גוון כמו השעווה, קצה בהיר למעלה-שמאל וקצה כהה למטה-ימין, כמו המונוגרמה בחותם */
+  color: #D3BA8B; background: none; border: 0; box-shadow: none; border-radius: 0;
+  font-family: 'Frank Ruhl Libre', serif; font-weight: 400; letter-spacing: .06em;
+  text-shadow: -.7px -.8px 0 rgba(255, 247, 224, .9), .8px 1px 0 rgba(88, 62, 24, .9), 0 0 2px rgba(88, 62, 24, .3), 0 2px 3px rgba(48, 30, 6, .62), 0 3px 8px rgba(48, 30, 6, .35);
+}
+.glass-btn.wax-smear { padding: 15px 34px; font-size: 15.5px; }
+.wax-smear:hover { transform: translateY(-1px); }
+.wax-smear:active, .wax-seal:active { transform: translateY(1px) scale(.985); }
+.glass-btn.wax-smear:disabled { opacity: .6; }
+.wax-seal svg { fill: none; stroke: #D3BA8B; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(-.6px -.7px 0 rgba(255, 245, 218, .85)) drop-shadow(.7px .9px 0 rgba(96, 70, 30, .78)) drop-shadow(0 2px 2.5px rgba(48, 30, 6, .6)); }
+
+/* יומן וניווט */
+.venue-sec .actions { margin-top: 11svh; gap: clamp(12px, 4.5vw, 34px); align-items: flex-start; padding-bottom: 78px; }
+.act.wax-seal, .act.wax-seal:hover, .act.wax-seal:active {
+  width: clamp(92px, 26vw, 112px); min-width: 0; height: auto; aspect-ratio: 1 / .86; flex: 0 0 auto;
+  padding: 0 4px 6px; border: 0; gap: 4px; justify-content: center;
+  font-size: clamp(11.5px, 3.1vw, 13px); font-weight: 400; white-space: nowrap;
+}
+.act.wax-seal svg { width: 24px; height: 24px; stroke: #D3BA8B; stroke-width: 1.7; }
+.act.wax-seal:hover { transform: translateY(-2px); }
+
+/* הקלטה */
+.rec-btn.wax-seal { width: 108px; height: 93px; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 0 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: inherit; font-size: 13px; }
+.rec:has(.wax-seal) { margin-bottom: 80px; }
+.rec-btn.wax-seal svg { width: 26px; height: 26px; }
+.rec-btn.wax-seal .l-rec, .rec-btn.wax-seal.recording .l-idle { display: none; }
+.rec-btn.wax-seal.recording .l-rec { display: inline; }
+.rec-btn.wax-seal.recording { animation: waxPulse 1.6s ease-in-out infinite; }
+@keyframes waxPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+
 /* התפוררות החותם */
 .seal-frags { position: absolute; z-index: 11; pointer-events: none; perspective: 700px; filter: drop-shadow(0 2px 2px rgba(60, 40, 10, .35)); }
 .seal-frags .frag { position: absolute; background-repeat: no-repeat; will-change: transform; backface-visibility: visible; }
@@ -605,18 +654,27 @@ main { z-index: auto; }
 .box-seq { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: filter; }
 .box-holder .box-empty { opacity: 0; }
 
+/* סבב 8: קריאות כפתורי השעווה — כיתוב שמנת בהיר ומודגש, מוטבע בעדינות, עם צל כהה שמפריד אותו מהזהב */
+.wax-seal, .wax-smear,
+.glass-btn.wax-smear, .glass-btn.wax-smear:hover, .glass-btn.wax-smear:active {
+  color: #FFF8E8; font-weight: 700; letter-spacing: .03em;
+  text-shadow: 0 1px 0 rgba(92, 62, 14, .95), 0 1.5px 2px rgba(52, 32, 4, .75), 0 0 7px rgba(60, 38, 8, .55), 0 -.6px 0 rgba(255, 250, 235, .35);
+}
+.wax-seal svg, .act.wax-seal svg { stroke: #FFF8E8; stroke-width: 2.1;
+  filter: drop-shadow(0 1px 0 rgba(92, 62, 14, .95)) drop-shadow(0 1.5px 2px rgba(52, 32, 4, .7)) drop-shadow(0 0 4px rgba(60, 38, 8, .45)); }
+.act.wax-seal, .act.wax-seal:hover, .act.wax-seal:active { font-size: clamp(12.5px, 3.5vw, 14px); letter-spacing: 0; }
+.act.wax-seal svg { width: 26px; height: 26px; }
+.rec-btn.wax-seal { font-size: 14px; }
+.glass-btn.wax-smear { font-size: 16.5px; }
 
 /* =====================================================================
-   סבב 9 — קו ההזמנה המודפסת (לואי ה-16)
-   נייר פנינה, תבליט לבן, זהב #9A7634 וטקסט חום-אבן #6B5A44. כל התבליטים
-   (lx-*) נגזרו מקובץ הדפוס של ההזמנה, ולכן האור והפרטים זהים לכרטיס.
+   סבב 9 — צבעים ואלמנטים מההזמנה המודפסת (לואי ה-16)
+   המבנה, הטקסטים, הגלילה והאנימציות ללא שינוי. מוחלפים רק הנייר (פנינה),
+   הזהב, צבע הטקסט והעיטורים: התבליטים (lx-*) נגזרו מקובץ הדפוס של ההזמנה.
    ===================================================================== */
-:root { --cw: min(100vw - 14px, 540px); --bw: min(54vw, 236px); }
-.band::before { background: none !important; box-shadow: none !important; }
-/* הנייר יושב גם על הדף עצמו, כדי שהקופסה תוכפל עליו (multiply) */
-.page { background: url("../assets/img/lx-paper.webp") 0 0 / 540px 540px; }
-.paper-grain { display: none; }
-body { background-size: 540px 540px; font-weight: 400; }
+:root { --cw: min(100vw - 14px, 540px); }
+.page { background: var(--paper); }
+.paper-grain { opacity: 1; background-size: 540px 540px; }
 .mute-btn { background: rgba(246, 245, 242, .8); }
 .beam-main::before { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .5) 45%, rgba(255, 255, 255, 0) 100%); }
 .beam-split::before { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .7) 80%, rgba(255, 255, 255, 0) 100%); }
@@ -633,110 +691,48 @@ body { background-size: 540px 540px; font-weight: 400; }
 .seal-hint { font-family: var(--font-body); font-size: 17px; font-weight: 500; letter-spacing: .05em; color: var(--gold-ink); background: rgba(247, 246, 244, .96); border-radius: 2px;
   box-shadow: 0 8px 20px -10px rgba(60, 55, 45, .4), inset 0 0 0 1px rgba(181, 154, 99, .5), inset 0 0 0 4px #F7F6F4, inset 0 0 0 5px rgba(181, 154, 99, .28); }
 
-/* ---------- כרטיס ההזמנה ---------- */
-.invite { width: var(--cw); margin: 0 auto; display: block; padding: calc(env(safe-area-inset-top, 0px) + 10px) 0 0; }
-.lx-frame { position: absolute; inset: calc(env(safe-area-inset-top, 0px) + 10px) 0 0; pointer-events: none; z-index: -1; }
+/* ---------- מסגרת החרוזים, הסרט והזרים סביב בלוק ההזמנה ---------- */
+.lx-frame { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); bottom: 26px; left: 50%; width: var(--cw); margin-left: calc(var(--cw) / -2); pointer-events: none; z-index: -1; }
 .lx-frame i { position: absolute; left: 0; width: 100%; background-size: 100% 100%; background-repeat: no-repeat; }
 .f-top { top: 0; aspect-ratio: 1080 / 414; background-image: url("../assets/img/lx-frame-top.webp"); }
 .f-bot { bottom: 0; aspect-ratio: 1080 / 245; background-image: url("../assets/img/lx-frame-bottom.webp"); }
 .lx-frame .f-mid { top: calc(var(--cw) * .38333); bottom: calc(var(--cw) * .22685); background: url("../assets/img/lx-frame-mid.webp") 0 0 / 100% auto no-repeat round; }
 .f-mono { position: absolute; left: 50%; bottom: calc(var(--cw) * .22685 * .588); width: 10.2%; height: auto; transform: translate(-50%, 50%); }
+.arch-top { width: 190px; height: calc(var(--cw) * .335 - 50px); margin-bottom: 22px; }   /* המקום של האיור העליון: כאן יושבים הסרט והזרים */
+.date-sec { padding-bottom: calc(var(--cw) * .227 + 62px); }
 
-.invite-text { max-width: none; padding: calc(var(--cw) * .315) calc(var(--cw) * .085) calc(var(--cw) * .235); text-align: center; color: var(--ink); }
-.invite-text p { margin: 0; font-family: var(--font-body) !important; letter-spacing: .01em; }
-.invite-text .bsd { position: absolute; top: calc(var(--cw) * .25); right: 13.5%; font-size: clamp(12px, 3.3vw, 15px); font-weight: 400 !important; color: #8A7760; letter-spacing: .04em; }
-.invite-text .verse { font-size: clamp(16px, 4.5vw, 22px); color: var(--gold-ink); letter-spacing: .03em; }
-.invite-text .kicker { margin-top: .55em; font-size: clamp(15.5px, 4.2vw, 20px); font-weight: 300 !important; color: #7D6A52; }
-.names { margin: 1.1rem auto 0; display: block; line-height: 0; }
-.names img { width: 97%; height: auto; filter: drop-shadow(0 .5px .4px rgba(110, 80, 30, .22)); }
-.invite-text .latin { margin-top: 1.05rem; font-family: 'Cormorant Garamond', serif !important; font-style: italic; font-size: clamp(16.5px, 4.6vw, 22px); letter-spacing: .06em; color: var(--gold-ink); }
-.rule { display: flex; align-items: center; justify-content: center; gap: 7px; width: 46%; margin: 1.35rem auto 1.3rem; }
-.rule i, .rule i:last-child { flex: 1; width: auto; height: 1px; transform: none; background: linear-gradient(90deg, transparent, #B59A63 30%, #B59A63 70%, transparent); }
-.rule b, .rule b.s { width: 5px; height: 5px; border: 0; border-radius: 50%; background: #B59A63; transform: none; }
-.rule b.s { width: 3px; height: 3px; }
-.invite-text .lead { font-size: clamp(17px, 4.75vw, 21px); font-weight: 400 !important; line-height: 1.6; text-wrap: balance; }
-.lead span { display: block; text-wrap: balance; }
-.invite-text .date-big { margin: 1.5rem 0 1.1rem; font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-size: clamp(27px, 7.9vw, 42px); line-height: 1; letter-spacing: .17em; padding-left: .17em; color: var(--gold-ink); white-space: nowrap; font-variant-numeric: normal; }
-.invite-text .times { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 2.6vw, 16px); font-size: clamp(15.5px, 4.25vw, 21px); white-space: nowrap; }
-.times > i { width: 1px; height: 1.3em; background: #B59A63; }
-.times em { font-family: 'Cormorant Garamond', serif; font-style: normal; font-weight: 600; font-size: 1.3em; line-height: 1; letter-spacing: .02em; color: var(--gold-ink); }
-.invite-text .venue { margin-top: 1.7rem; font-size: clamp(18px, 5vw, 24px); font-weight: 500 !important; line-height: 1.4; }
-.invite-text .addr { margin-top: .2em; font-size: clamp(16px, 4.3vw, 19px); font-weight: 300 !important; color: #7D6A52; }
-.invite-text .see { margin-top: 1.9rem; font-size: clamp(17px, 4.7vw, 21px); font-weight: 500; color: var(--gold-ink); }
-.parents { margin-top: 1.3rem; column-gap: 8px; }
-.parents div { gap: 3px; }
-.parents small, .parents span { font-family: var(--font-body) !important; letter-spacing: .01em !important; }
-.parents small { font-size: clamp(13.5px, 3.6vw, 16px); font-weight: 400 !important; color: #8F7F67; }
-.parents span { font-size: clamp(15px, 4vw, 20px); font-weight: 500 !important; color: var(--ink); }
+/* ---------- טקסט ההזמנה ---------- */
+.bsd, .kicker, .lead, .parents small, .parents span, .date-line, .chuppah-line, .chuppah-line small, .venue, .venue small, .timer-date { font-weight: 400 !important; letter-spacing: .05em; }
+.names .nm { display: block; overflow: hidden; padding: 0; line-height: 0; }
+.names .nm-in { display: block; width: auto; }
+.names .nm:first-child .nm-in { height: calc(var(--nh) * .5); }
+.names .nm:last-child .nm-in { height: var(--nh); }
+.names { --nh: clamp(100px, 27vw, 136px); }
+.names .amp { height: calc(var(--nh) * .4); width: auto; margin: calc(var(--nh) * .17) 0 calc(var(--nh) * -.2); }
+.date-big { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; }
+.gold-text { text-shadow: none; }
+.reception { margin-bottom: 2px !important; }
+.timer b, .rec-time { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--gold-ink); }
+.timer-frame .timer b { font-size: clamp(31px, 9vw, 40px); }
+.block-title { font-weight: 500; }
 
 /* ---------- קופסת הטבעת: מוכפלת על הנייר ומעט מצוננת, כדי לשבת בגווני הפנינה ---------- */
 .box-holder { mix-blend-mode: multiply; filter: saturate(.55) brightness(1.05); }
 .box-shadow { background: radial-gradient(closest-side, rgba(74, 70, 62, .36), rgba(74, 70, 62, .11) 60%, transparent); }
-.ring-scene { padding-top: 56px; }
 
-/* ---------- טיימר ---------- */
-.venue-sec { padding: 13svh 16px 6svh; }
-.timer-laurel { position: absolute; left: -7%; width: 114%; height: auto; bottom: -25%; z-index: -1; }
-.timer-frame .eyebrow { font-size: 1.1rem; letter-spacing: .05em; font-weight: 500; }
-.timer b { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--gold-ink); font-variant-numeric: lining-nums tabular-nums; }
-.timer-frame .timer b { font-size: clamp(33px, 9.4vw, 42px); }
-.timer span { font-size: .95rem; letter-spacing: .02em; }
-.timer-frame .timer-date { font-family: 'Cormorant Garamond', serif !important; font-weight: 500 !important; font-size: 1.1rem; letter-spacing: .1em; }
+/* ---------- תבליטים במקום האיורים שבשוליים ---------- */
+.wc { mix-blend-mode: normal; height: auto; opacity: 1 !important; }
+.venue-sec .wc-arch-l { left: 3%; top: 3%; width: 46px; }
+.venue-sec .wc-arch-r { right: 3%; top: 3%; width: 46px; transform: scaleX(-1); }
+.venue-sec .wc-pom-r { right: auto; left: 50%; margin-left: -85px; bottom: 2svh; width: 170px; }
+.block .wc { top: auto; bottom: -34px; width: 34px; }
+.block .wc-pom-l, .block .wc-pombr-l { left: 8px; }
+.block .wc-flower-r, .block .wc-flower-r2 { right: 8px; }
+.wc-pom-foot { opacity: 1; }
+.block { position: relative; }
+.orn { position: absolute; top: 18px; left: 50%; width: 150px; height: auto; margin-left: -75px; pointer-events: none; }
 
-/* ---------- מדליונים: יומן, ניווט, הקלטה ---------- */
-.lx-medal, .act.lx-medal, .act.lx-medal:hover, .act.lx-medal:active, .rec-btn.lx-medal {
-  flex: 0 0 auto; width: clamp(104px, 29.5vw, 136px); height: auto; aspect-ratio: 420 / 528; padding: 0 0 2px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
-  background: url("../assets/img/lx-oval.webp") center / 100% 100% no-repeat; border: 0; border-radius: 50%; box-shadow: none;
-  font-family: var(--font-body); font-size: clamp(14px, 3.8vw, 17px); font-weight: 500; letter-spacing: 0; line-height: 1.15; color: var(--gold-ink); white-space: nowrap;
-}
-.lx-medal svg, .act.lx-medal svg { width: 27px; height: 27px; fill: none; stroke: var(--gold-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; filter: none; }
-bdi.nb { white-space: nowrap; }
-.act.lx-medal span { display: block; max-width: 5.2em; white-space: normal; text-align: center; }
-.lx-medal:hover { transform: translateY(-2px); }
-.lx-medal:active { transform: translateY(1px) scale(.985); }
-.venue-sec .actions { margin-top: calc(min(84vw, 330px) * .27 + 6svh); padding: 0; gap: clamp(5px, 2vw, 26px); align-items: center; }
-.rec-btn.lx-medal { font-size: 16px; }
-.rec-btn .l-rec, .rec-btn.recording .l-idle { display: none; }
-.rec-btn.recording .l-rec { display: inline; }
-.rec-btn.lx-medal.recording { animation: medalPulse 1.6s ease-in-out infinite; }
-@keyframes medalPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-.rec-time { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 27px; color: var(--gold-ink); font-variant-numeric: lining-nums tabular-nums; }
-
-/* ---------- שיר ואיחולים ---------- */
-.block { padding-top: 9svh; padding-bottom: 7svh; }
-.orn { display: block; height: auto; margin: 0 auto 20px; pointer-events: none; user-select: none; }
-.orn-bow { width: min(56vw, 250px); }
-.orn-laurel { width: min(44vw, 200px); }
-.block-title { font-weight: 500; font-size: clamp(1.75rem, 7.2vw, 2.3rem); line-height: 1.2; }
-.block-sub { font-size: 1.12rem; line-height: 1.5; color: #7D6A52; }
-.field span { font-size: 1.05rem; letter-spacing: .01em; }
-.field input, .field textarea { font-size: 18px; border-bottom-color: rgba(154, 118, 52, .5); }
-.field input:focus, .field textarea:focus { border-bottom-color: var(--gold-ink); box-shadow: 0 1px 0 var(--gold-ink); }
-.tabs { gap: clamp(12px, 5vw, 32px); }
-.tabs button { font-size: 1.02rem; }
-.tabs button svg { stroke: var(--gold-ink); }
-.tabs button[aria-selected="true"] { border-bottom-color: var(--gold-ink); color: var(--gold-ink); font-weight: 500; }
-.hint { font-size: 15px; }
-.form-msg { font-size: 16px; }
-.lx-plaque {
-  align-self: center; display: inline-flex; align-items: center; justify-content: center; width: min(260px, 74vw); aspect-ratio: 780 / 186; padding: 0; cursor: pointer; text-decoration: none;
-  background: url("../assets/img/lx-plaque.webp") center / 100% 100% no-repeat; border: 0;
-  font-family: var(--font-body); font-size: 18px; font-weight: 500; letter-spacing: .03em; color: var(--gold-ink); transition: transform .25s;
-}
-.lx-plaque:hover { transform: translateY(-1px); }
-.lx-plaque:active { transform: translateY(1px) scale(.985); }
-.lx-plaque:disabled { opacity: .55; cursor: default; transform: none; }
-.lx-plaque:focus-visible, .lx-medal:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.form .lx-plaque { margin-top: 12px; }
-.ghost-btn { border-radius: 2px; font-size: 16px; border-color: rgba(154, 118, 52, .5); color: var(--ink); }
-.row { align-items: center; }
-.sign-pad { background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1px rgba(181, 154, 99, .45); border: 0; }
-
-/* ---------- סיום: גב ההזמנה ---------- */
-.closing { padding: 6svh 16px calc(env(safe-area-inset-bottom, 0px) + 9svh); }
-.medallion { position: relative; width: min(80vw, 380px); }
-.md-art { display: block; width: 100%; height: auto; }
-.md-mono { position: absolute; left: 50.6%; top: 53.5%; width: 53%; height: auto; transform: translate(-50%, -50%); }
-.the-wedding { margin: 26px 0 0; padding: 0 .2em; font-family: 'Pinyon Script', cursive; font-size: clamp(44px, 13vw, 62px); line-height: 1.25;
-  color: var(--gold-ink); background: url("../assets/img/lx-gold.webp") center / 130% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* ---------- סיום ---------- */
+.closing-seal { width: 84px; }
+.closing-names { line-height: 0; margin: 14px 0 12px; }
+.closing-names img { width: 210px; height: auto; }

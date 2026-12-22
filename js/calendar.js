@@ -23,12 +23,12 @@
 
   function details(cfg, siteUrl) {
     const e = cfg.event || {}, v = cfg.venue || {}, c = cfg.couple || {};
-    const start = new Date(e.receptionStart || e.start), end = e.end ? new Date(e.end) : new Date(start.getTime() + 5 * 3600e3);
+    const start = new Date(e.start), end = e.end ? new Date(e.end) : new Date(start.getTime() + 5 * 3600e3);
     return {
       start, end,
       title: `החתונה של ${c.bride} & ${c.groom}`,
       location: [v.name, v.hall, v.address].filter(Boolean).join(', '),
-      text: [`${e.receptionLabel} ${e.receptionTime} · ${e.chuppahLabel} ${e.chuppahTime} ${e.chuppahNote}`, siteUrl].filter(Boolean).join('\n'),
+      text: [e.receptionLine, `${e.chuppahLine || ''}${e.timeNote ? ' – ' + e.timeNote : ''}`, siteUrl].filter(Boolean).join('\n'),
       reminder: `מחר החתונה של ${c.bride} & ${c.groom}`,
       geo: v.lat && v.lng ? `${v.lat};${v.lng}` : '',
     };
