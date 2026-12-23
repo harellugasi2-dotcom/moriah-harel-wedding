@@ -736,3 +736,13 @@ main { z-index: auto; }
 .closing-seal { width: 84px; }
 .closing-names { line-height: 0; margin: 14px 0 12px; }
 .closing-names img { width: 210px; height: auto; }
+
+/* ---------- מעטפה תלת-ממדית ---------- */
+.envelope { background: #D9D6CF; }
+#envCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s; }
+.is-ready #envCanvas { opacity: 1; }
+.envelope .seal-hint { opacity: 0; transition: opacity .9s .4s; background: none; box-shadow: none; color: #7A5B22; font-size: 19px; letter-spacing: .08em; padding: 6px 10px; }
+.envelope.is-ready .seal-hint { opacity: 1; }
+.is-flat { background: var(--paper) url(../assets/img/lx-seal.webp) center 42% / 150px no-repeat; }
+.is-flat #envCanvas { display: none; }
+.is-flat .seal-hint { top: 58%; }
