@@ -41,11 +41,6 @@
     <p class="seal-hint" id="sealHint">לחצו על החותם לפתיחה</p>
   </div>
 
-  <!-- חץ צף במסך הפתיחה: מזמין לגלול למטה, ונעלם עם תחילת הגלילה -->
-  <button class="scroll-cue" id="scrollCue" type="button" aria-label="גללו למטה">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12l10 10 10-10"/><path d="M13 21l7 7 7-7" class="sc2"/></svg>
-  </button>
-
   <div class="page">
     <div class="light-layer" id="lightLayer" aria-hidden="true"></div>
     <canvas class="gyps-layer" id="gypsCanvas" aria-hidden="true"></canvas>
@@ -96,6 +91,10 @@
         <!-- 3) ההורים, בסימטריה -->
         <div class="inv-group inv-parents">
           <div class="parents" id="parents"></div>
+        </div>
+        <!-- 4) רמז לגלילה, צף יחד עם ההזמנה -->
+        <div class="inv-group">
+          <p class="scroll-hint">נא לגלול למטה</p>
         </div>
       </div>
     </section>
@@ -243,7 +242,6 @@
   <script src="js/calendar.js"></script>
   <script src="js/scene.js?v=7"></script>
   <script src="js/features.js"></script>
-  <script src="js/scroll-cue.js?v=7"></script>
   <script src="js/sparkle.js"></script>
   <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js" } }</script>
   <script type="module" src="js/envelope3d.js"></script>
