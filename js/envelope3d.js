@@ -122,8 +122,9 @@ async function build() {
 
   // מידות: הכרטיס הוא ראש הדף עצמו, והמעטפה נגזרת ממנו
   const cardW = Math.min(W, 554), cardH = H, ratio = Math.min(1.44, H / cardW);
-  const EW = Math.min(W * .82, H * .66 / ratio), EH = EW * ratio, cs = EW * .93 / cardW;
+  const EW = Math.min(W * .82, H * (phone ? .66 : .74) / ratio), EH = EW * ratio, cs = EW * .93 / cardW;
   const FL = EH * .56, k = Math.min(dpr * 1.25, 2.5);
+  const OS = Math.min(.86, (H - 40) / (EH + FL + EW * .37 * .5));   // קנה המידה כשהכנף פתוחה: הכול נשאר בתוך המסך
 
   /* אור: מפתח מלמעלה-משמאל עם צל, ומילוי רך. יחד הם נותנים לנייר ישר בדיוק את צבעו */
   const LD = new THREE.Vector3(-.42, .62, 1).normalize();
@@ -145,26 +146,63 @@ async function build() {
   const X = x => x + EW / 2, Y = y => EH / 2 - y;                // מקואורדינטות הסצנה לקנבס
   const uvPlanar = geo => { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + EW / 2) / EW, (p.getY(i) + EH / 2) / EH); return geo; };
 
-  /* בטנת הזהב: סאטן זהוב עם דוגמת דפנה חוזרת, גוון על גוון */
+  /* בטנת תחרה: רשת חלת דבש בגוון קרמל, ועליה פרחי נייר-תחרה גדולים בשנהב, מובלטים בצל רך */
   function liner(w, h) {
     const [c, g] = canvas(w * k, h * k); g.scale(k, k);
-    const l = g.createLinearGradient(0, 0, w, h); l.addColorStop(0, '#D9BE83'); l.addColorStop(.5, '#C9A765'); l.addColorStop(1, '#B8934D'); g.fillStyle = l; g.fillRect(0, 0, w, h);
-    if (laurel) {
-      const s = EW * .15, sh = s * laurel.height / laurel.width;
-      const [m, q] = canvas(s * k, sh * k); q.drawImage(laurel, 0, 0, m.width, m.height); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#FFF6DC'; q.fillRect(0, 0, m.width, m.height);
-      const [m2, q2] = canvas(s * k, sh * k); q2.drawImage(m, 0, 0); q2.globalCompositeOperation = 'source-in'; q2.fillStyle = '#7E5C1E'; q2.fillRect(0, 0, m2.width, m2.height);
-      for (let j = -1, y = -sh; y < h + sh; y += sh * 1.18, j++) for (let x = (j & 1 ? -s * .55 : 0); x < w + s; x += s * 1.1) {
-        g.globalAlpha = .55; g.drawImage(m2, x + .8, y + 1, s, sh); g.globalAlpha = .8; g.drawImage(m, x, y, s, sh);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const l = g.createLinearGradient(0, 0, w, h); l.addColorStop(0, '#D6BF9A'); l.addColorStop(.55, '#C9AE85'); l.addColorStop(1, '#B99A6E'); g.fillStyle = l; g.fillRect(0, 0, w, h);
+    // רשת משושים עדינה
+    const hs = Math.max(3.2, EW * .0105), hx = hs * Math.sqrt(3);
+    const net = (dx, dy, col, lw) => {
+      g.beginPath();
+      for (let r = 0, y = -hs; y < h + hs * 2; y += hs * 1.5, r++) for (let x = (r & 1) ? hx / 2 : 0; x < w + hx; x += hx) {
+        for (let i = 0; i < 6; i++) { const t = Math.PI / 6 + i * Math.PI / 3, px = x + dx + Math.cos(t) * hs, py = y + dy + Math.sin(t) * hs; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+        g.closePath();
       }
-      g.globalAlpha = 1;
+      g.lineWidth = lw; g.strokeStyle = col; g.stroke();
+    };
+    net(.45, .6, 'rgba(92,66,30,.35)', hs * .2); net(0, 0, 'rgba(250,243,228,.72)', hs * .17);
+    // פרח תחרה: טבעות עלי כותרת, לב עם קרניים וטבעת נקודות, ועלים סביבו
+    const ivory = '#F3ECDD', line = 'rgba(150,122,80,.55)';
+    function petal(x, y, ang, len, wid) {
+      g.save(); g.translate(x, y); g.rotate(ang); g.beginPath();
+      g.moveTo(0, 0); g.bezierCurveTo(wid * .9, -len * .15, wid * 1.25, -len * 1.02, 0, -len); g.bezierCurveTo(-wid * 1.25, -len * 1.02, -wid * .9, -len * .15, 0, 0);
+      g.restore();
     }
+    function leaf(x, y, ang, len) {
+      g.save(); g.translate(x, y); g.rotate(ang); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * .32, -len * .5, 0, -len); g.quadraticCurveTo(-len * .32, -len * .5, 0, 0);
+      g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, -len * .05); g.lineTo(0, -len * .9);
+      for (let i = 1; i < 5; i++) { const yy = -len * i / 5.2; g.moveTo(0, yy); g.lineTo(len * .16, yy - len * .1); g.moveTo(0, yy); g.lineTo(-len * .16, yy - len * .1); }
+      g.stroke(); g.restore();
+    }
+    function flower(x, y, r, rot, n, paint) {
+      g.lineWidth = Math.max(.6, r * .022); g.strokeStyle = line; g.fillStyle = ivory;
+      for (let i = 0; i < 3; i++) leaf(x, y, rot + i * 2.1 + .5, r * 1.55);
+      for (const [rr, ww, off] of [[r, r * .34, 0], [r * .8, r * .3, .5], [r * .6, r * .24, 0], [r * .42, r * .18, .5]]) for (let i = 0; i < n; i++) {
+        petal(x, y, rot + (i + off) * Math.PI * 2 / n, rr, ww); g.fill(); g.stroke();
+        if (paint && rr === r) { g.save(); g.beginPath(); const t = rot + (i + off) * Math.PI * 2 / n; g.moveTo(x + Math.sin(t) * r * .5, y - Math.cos(t) * r * .5); g.lineTo(x + Math.sin(t) * r * .9, y - Math.cos(t) * r * .9); g.stroke(); g.restore(); }
+      }
+      g.beginPath(); g.arc(x, y, r * .26, 0, 7); g.fill(); g.stroke();
+      if (!paint) return;
+      g.beginPath(); for (let i = 0; i < 24; i++) { const t = i / 24 * Math.PI * 2; g.moveTo(x + Math.cos(t) * r * .05, y + Math.sin(t) * r * .05); g.lineTo(x + Math.cos(t) * r * .22, y + Math.sin(t) * r * .22); } g.stroke();
+      g.fillStyle = line; for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; g.beginPath(); g.arc(x + Math.cos(t) * r * .3, y + Math.sin(t) * r * .3, r * .018, 0, 7); g.fill(); }
+      g.fillStyle = ivory;
+    }
+    const R0 = EW * .12, pts = [];
+    for (let j = 0, y = -R0 * .3; y < h + R0; y += R0 * 2.05, j++) for (let x = (j & 1 ? R0 * 1.15 : -R0 * .1); x < w + R0; x += R0 * 2.5)
+      pts.push([x + (rnd() - .5) * R0 * .5, y + (rnd() - .5) * R0 * .5, R0 * (.72 + rnd() * .38), rnd() * 6.28, 9 + Math.floor(rnd() * 3)]);
+    // צל: הנייר מורם מעט מעל הרשת
+    blurred(g, 3.5 * k, 'rgba(70,48,18,.5)', q => { q.save(); q.translate(1.6, 2.4); pts.forEach(p => flower(...p, false)); q.restore(); });
+    pts.forEach(p => flower(...p, true));
+    // אור רך מלמעלה-משמאל
+    const sh = g.createLinearGradient(0, 0, w, h); sh.addColorStop(0, 'rgba(255,250,236,.14)'); sh.addColorStop(1, 'rgba(60,40,12,.12)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
     return [c, g];
   }
-  const goldMat = (t, side) => new THREE.MeshStandardMaterial({ map: t, metalness: .38, roughness: .5, envMap: room, envMapIntensity: .42, side });
+  const goldMat = (t, side) => new THREE.MeshStandardMaterial({ map: t, metalness: .06, roughness: .78, envMap: room, envMapIntensity: .25, side: side || THREE.FrontSide });
 
   /* גב המעטפה ופנים הכיס */
   const back = new THREE.Mesh(new THREE.PlaneGeometry(EW, EH), mat({ color: PAPER })); back.position.z = -9.5; back.castShadow = back.receiveShadow = true; G.add(back);
-  const [ic, ig] = liner(EW, EH); const ao = ig.createLinearGradient(0, 0, 0, EH * .5); ao.addColorStop(0, 'rgba(60,40,8,.12)'); ao.addColorStop(1, 'rgba(50,32,6,.62)'); ig.fillStyle = ao; ig.fillRect(0, 0, EW, EH);
+  const [ic, ig] = liner(EW, EH); const ao = ig.createLinearGradient(0, 0, 0, EH * .5); ao.addColorStop(0, 'rgba(60,40,8,.08)'); ao.addColorStop(1, 'rgba(50,32,6,.45)'); ig.fillStyle = ao; ig.fillRect(0, 0, EW, EH);
   const inner = new THREE.Mesh(new THREE.PlaneGeometry(EW - 6, EH - 6), goldMat(tex(ic, aniso))); inner.position.z = -8; inner.receiveShadow = true; G.add(inner);
 
   /* חזית הכיס: שתי כנפיים צדדיות ועליהן הכנף התחתונה */
@@ -253,17 +291,17 @@ async function build() {
     const dir = lerp(.5, 0, smooth(.45, 1, o));
     key.intensity = Math.PI * dir / LD.z; amb.intensity = Math.PI * (1 - dir);
     // מקום לכנף הפתוחה: המעטפה יורדת ומתרחקת מעט. ביציאה היא ממשיכה לרדת אל מחוץ למסך
-    const open = smooth(.1, 1, S.flap);
-    G.scale.setScalar(lerp(1, .86, open));
+    const open = smooth(0, .6, S.flap);   // המעטפה מפנה מקום לכנף כבר בתחילת הפתיחה
+    G.scale.setScalar(lerp(1, OS, open));
     const breathe = Math.sin(time * .9) * 1.6 * (1 - S.flap);
-    const yOpen = Math.min(-EH * .2, H / 2 - 14 - .86 * (EH / 2 + FL + ss * .24));
+    const yOpen = Math.min(-EH * .2, H / 2 - 20 - OS * (EH / 2 + FL + ss * .3));
     G.position.set(0, lerp(H * .02, yOpen, open) - smooth(0, .62, o) * (H * .5 + EH * 1.2) + breathe, 0);
     G.rotation.x = S.tiltX * (1 - o); G.rotation.y = S.tiltY * (1 - o);
     bend();
     front.position.z = 4;
     // הכרטיס נמדד לפי קצהו העליון: בתוך הכיס הוא נע עם המעטפה; ביציאה הוא נשאר והמעטפה יורדת ממנו, ואז הוא מתקרב
     const gs = G.scale.x, tuck = EH * .468, half = cardH / 2;
-    const pull = Math.min(EH * .62, (H / 2 - 18 - yOpen) / .86 - tuck) * S.slide;
+    const pull = Math.min(EH * .62, (H / 2 - 18 - yOpen) / OS - tuck) * S.slide;
     const csz = lerp(cs * gs, 1, smooth(.4, 1, o)), topY = (o > 0 ? yOpen : G.position.y) + (tuck + pull) * gs;
     card.scale.setScalar(csz);
     card.position.set(0, lerp(topY, H / 2, smooth(.34, 1, o)) - half * csz, lerp(-3 * gs, -1.5, o));
