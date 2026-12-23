@@ -19,7 +19,7 @@
     const parents = (cfg.invitation && cfg.invitation.parents) || [];
     $('#parents').innerHTML = parents.map(p => `<div><small>${esc(p.label)}</small><span>${esc(p.names)}</span></div>`).join('');
     const c = cfg.couple || {};
-    document.title = `${c.bride} & ${c.groom} · הזמנה לחתונה`;
+    document.title = `${c.bride} & ${c.groom} מתחתנים`;
 
     const v = cfg.venue || {};
     const ll = v.lat && v.lng ? `${v.lat},${v.lng}` : '';
