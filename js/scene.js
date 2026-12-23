@@ -72,7 +72,7 @@
   const ease = t => t * t * (3 - 2 * t);
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const easeIn = t => t * t * t;
-  const M = { ok: false };
+  const M = window.__sceneM = { ok: false };
   let stage, holder, faces = {}, actEls = [];
 
   // כתיבת סגנון רק כשיש שינוי — חוסך עבודה לדפדפן
