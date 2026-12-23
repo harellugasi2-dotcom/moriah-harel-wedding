@@ -160,5 +160,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { if (!muted) kick(); });
   else if (!muted) kick();
   document.addEventListener('envelope:opening', kick);
-  window.WeddingAudio = { unlock: ensure, waxBreak, sparkle, setMuted, startMusic, get muted() { return muted; } };
+  window.WeddingAudio = { unlock: ensure, waxBreak, sparkle, paper(delay, dur) { if (!muted && ensure()) paperRustle(ctx.currentTime + delay, dur); }, setMuted, startMusic, get muted() { return muted; } };
 })();

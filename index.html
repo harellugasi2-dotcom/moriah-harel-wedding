@@ -36,17 +36,10 @@
     <svg viewBox="0 0 24 24" class="ico-off"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
   </button>
 
-  <!-- פתיחה: מעטפה על כל המסך -->
+  <!-- פתיחה: מעטפה תלת-ממדית (js/envelope3d.js) -->
   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="פתיחת ההזמנה">
-    <div class="flap-wrap flap-left" data-flap="left"></div>
-    <div class="flap-wrap flap-right" data-flap="right"></div>
-    <div class="flap-wrap flap-bottom" data-flap="bottom"></div>
-    <div class="flap-wrap flap-top" data-flap="top"></div>
-    <div class="seal" id="seal">
-      <div class="seal-half seal-a"><img src="assets/img/lx-seal.webp" alt=""></div>
-      <div class="seal-half seal-b"><img src="assets/img/lx-seal.webp" alt=""></div>
-    </div>
-    <p class="seal-hint" id="sealHint">שברו את החותם לפתיחה</p>
+    <canvas id="envCanvas"></canvas>
+    <p class="seal-hint" id="sealHint">לחצו על החותם לפתיחה</p>
   </div>
 
   <div class="page">
@@ -243,12 +236,12 @@
   <script src="js/audio.js"></script>
   <script src="js/light.js"></script>
   <script src="js/gypsophila.js"></script>
-  <script src="js/envelope.js"></script>
   <script src="js/calendar.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/features.js"></script>
   <script src="js/sparkle.js"></script>
   <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="js/envelope3d.js"></script>
   <script type="module" src="js/ring3d.js"></script>
 </body>
 </html>
